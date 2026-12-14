@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahi Music Record | Global Music & AI Distribution</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/sahi-music-record-logo-small.png" />
+  <link rel="apple-touch-icon" href="assets/sahi-music-record-logo.png" />
+
+  <!-- Platform Meta Information -->
+  <meta name="siteName" content="Sahi Music Record | Global Music & AI Distribution" />
+  <meta name="siteDescription" content="Sahi Music Record delivers independent & AI music to 150+ global DSPs including Spotify, Apple Music, YouTube Music, JioSaavn, and Wynk. Powered by ASUPX Technologies." />
+  <meta name="description" content="Sahi Music Record delivers independent & AI music to 150+ global DSPs including Spotify, Apple Music, YouTube Music, JioSaavn, and Wynk. Powered by ASUPX Technologies." />
+  <meta property="og:title" content="Sahi Music Record | Global Music & AI Distribution" />
+  <meta property="og:description" content="Sahi Music Record delivers independent & AI music to 150+ global DSPs including Spotify, Apple Music, YouTube Music, JioSaavn, and Wynk. Powered by ASUPX Technologies." />
+  <meta property="og:image" content="assets/sahi-music-record-logo.png" />
+  <meta name="theme-color" content="#060913" />
+
+  <!-- Tailwind CSS CDN (JIT engine) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#060913',
+              navy: '#090e1d',
+              card: '#0d1323',
+              surface: '#0f172a',
+              indigo: '#6366f1',
+              amber: '#f59e0b',
+              pink: '#ec4899',
+              purple: '#8b5cf6',
+              cyan: '#06b6d4'
+            }
+          },
+          animation: {
+            'spin-slow': 'spin 12s linear infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome 6.5.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col pb-24 text-slate-100 selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- TOP PARTNER & LEADERSHIP BANNER (visible on landing page + dashboard) -->
+  <div class="bg-[#090e1d] border-b border-indigo-500/25 text-xs py-2 px-4 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-2 font-semibold text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>Official Technology & Distribution Partner: <strong class="text-amber-400">ASUPX Technologies</strong></span>
+        <span class="hidden lg:inline text-indigo-400/60">• 150+ Global DSPs Connected</span>
+      </div>
+      <div class="text-slate-300 flex flex-wrap items-center gap-3 text-[11px] sm:text-xs">
+        <span>Founder: <strong class="text-white">Sonu Kumar</strong></span>
+        <span class="text-slate-600">|</span>
+        <span>Co-Founder: <strong class="text-white">Karan Kumar</strong></span>
+        <!-- Currency Switcher -->
+        <button onclick="toggleCurrency()" class="bg-white/10 hover:bg-white/20 text-indigo-300 px-2 py-0.5 rounded border border-indigo-400/30 flex items-center gap-1 transition" title="Toggle Currency (INR / USD)">
+          <i class="fa-solid fa-coins text-[10px]"></i>
+          <span id="currency-label">INR</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVBAR -->
+  <header class="glass sticky top-0 z-40 px-4 py-3 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center gap-4">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <img src="assets/sahi-music-record-logo.png" alt="Sahi Music Record Logo" class="w-10 h-10 rounded-xl bg-indigo-950/60 ring-1 ring-indigo-500/40 shadow-lg shadow-indigo-600/30 shrink-0 object-cover" />
+        <div>
+          <h1 class="text-lg md:text-xl font-extrabold tracking-tight gradient-text">SAHI MUSIC RECORD</h1>
+          <p class="text-[11px] text-indigo-400 font-semibold uppercase tracking-widest hidden sm:block">Distribution</p>
+        </div>
+      </div>
+
+      <!-- GUEST AUTH BUTTONS (visible when logged out) -->
+      <div id="guest-nav" class="flex items-center gap-2 md:gap-3">
+        <span class="hidden md:inline-flex items-center gap-1.5 text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-full font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 150+ DSPs Active
+        </span>
+
+        <button onclick="openAuth('login')" class="hidden sm:inline-flex items-center gap-1.5 text-xs bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 px-3 py-2 rounded-lg transition">
+          <i class="fa-solid fa-table-columns text-indigo-400"></i> Artist Portal
+        </button>
+        <button onclick="openAuth('login')" class="text-xs font-semibold text-slate-200 hover:text-white px-3 py-2 rounded-lg transition">
+          Artist Login
+        </button>
+        <button onclick="openAuth('register')" class="text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-lg shadow-lg shadow-indigo-600/30 transition active:scale-95">
+          Register Free
+        </button>
+      </div>
+
+      <!-- LOGGED-IN USER BAR (visible after login) -->
+      <div id="user-nav" class="hidden items-center gap-3">
+        <span class="hidden md:inline-flex items-center gap-1.5 text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-full font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 150+ DSPs Active
+        </span>
+
+        <button onclick="switchTab('upload')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-xl shadow-lg shadow-indigo-600/30 transition flex items-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>New Release</span>
+        </button>
+
+        <div class="text-right hidden sm:block leading-tight">
+          <p class="text-xs font-bold text-white" id="nav-username">Sonu Kumar</p>
+          <p class="text-[10px] text-emerald-400">● Verified Artist / Label</p>
+        </div>
+        <button onclick="logout()" class="text-xs font-semibold bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40 px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- LANDING PAGE (visible when logged out)                          -->
+  <!-- ============================================================== -->
+  <div id="landing-page" class="flex-1 hero-glow">
+    <section class="max-w-5xl mx-auto text-center px-4 pt-12 pb-10">
+      <div class="inline-flex items-center gap-2 bg-indigo-950/80 border border-indigo-500/30 text-indigo-300 text-[11px] font-semibold px-3.5 py-1.5 rounded-full mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        #1 FREE MUSIC & AI DISTRIBUTION PLATFORM IN INDIA
+      </div>
+
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        Distribute Your Music Worldwide — <span class="text-indigo-400">100% Free</span>
+      </h2>
+
+      <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-4 leading-relaxed">
+        Release unlimited original & AI songs on <strong class="text-slate-200">Spotify, JioSaavn, Wynk Music, Apple Music, YouTube Music & Instagram Reels</strong> under <strong class="text-white">Sahi Music Record Distribution</strong> with ₹0 upfront fees, free JioTunes, and lifetime availability.
+      </p>
+
+      <div class="flex flex-wrap justify-center items-center gap-3 mt-7">
+        <button onclick="openAuth('register')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-lg shadow-indigo-600/30 transition active:scale-95">
+          Start Free Distribution →
+        </button>
+        <a href="https://wa.me" target="_blank" rel="noopener" class="bg-[#0d1323] hover:bg-white/5 border border-white/10 text-slate-200 text-sm font-medium px-5 py-3 rounded-xl transition">
+          <i class="fa-brands fa-whatsapp text-emerald-400 mr-1.5"></i> WhatsApp Support
+        </a>
+        <button onclick="demoLogin()" class="bg-[#0d1323] hover:bg-white/5 border border-indigo-500/30 text-indigo-300 text-sm font-medium px-5 py-3 rounded-xl transition">
+          <i class="fa-solid fa-play-circle mr-1.5"></i> Test Demo Portal
+        </button>
+      </div>
+
+      <!-- ARTIST ACCESS: LOGIN & REGISTER -->
+      <div class="artist-access">
+        <a href="https://next.asupxsuite.com/auth/signin" class="login-btn">
+          <i class="fa-solid fa-right-to-bracket mr-1.5"></i> ARTIST LOGIN
+        </a>
+
+        <a href="https://wa.me/919939560676?text=Hello%20SAHI%20MUSIC%20RECORD%2C%20I%20want%20to%20register%20as%20an%20artist."
+           class="register-btn"
+           target="_blank"
+           rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp mr-1.5"></i> ARTIST REGISTER
+        </a>
+      </div>
+
+      <!-- 4 STATS CARDS -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 text-left">
+        <div class="card-bg p-5 rounded-2xl">
+          <div class="text-2xl sm:text-3xl font-extrabold text-indigo-400">150+</div>
+          <div class="text-sm font-bold text-white mt-1">Global Streaming Stores</div>
+          <div class="text-xs text-slate-400 mt-0.5">Spotify, JioSaavn, Apple, Wynk</div>
+        </div>
+        <div class="card-bg p-5 rounded-2xl">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">₹0</div>
+          <div class="text-sm font-bold text-white mt-1">Zero Upfront / Hidden Fees</div>
+          <div class="text-xs text-slate-400 mt-0.5">No annual renewal payments</div>
+        </div>
+        <div class="card-bg p-5 rounded-2xl">
+          <div class="text-2xl sm:text-3xl font-extrabold text-purple-400">24–72 Hrs</div>
+          <div class="text-sm font-bold text-white mt-1">Fast Release Approval</div>
+          <div class="text-xs text-slate-400 mt-0.5">Rapid audio engineer review</div>
+        </div>
+        <div class="card-bg p-5 rounded-2xl">
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">Lifetime</div>
+          <div class="text-sm font-bold text-white mt-1">Song Availability</div>
+          <div class="text-xs text-slate-400 mt-0.5">Never deleted or expired</div>
+        </div>
+      </div>
+
+      <!-- FEATURED RELEASE -->
+      <div class="card-bg mt-6 p-4 rounded-2xl flex flex-wrap justify-between items-center gap-4 text-left">
+        <div class="flex items-center gap-3">
+          <button onclick="showToast('Playing preview: Dard-E-Dil Ki Dastaan')" class="w-10 h-10 rounded-full bg-indigo-600 hover:bg-indigo-500 flex items-center justify-center text-white transition active:scale-95">
+            <i class="fa-solid fa-play text-xs"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] uppercase font-bold text-indigo-400">Featured Release</span>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Live on JioSaavn & Spotify</span>
+            </div>
+            <p class="text-sm font-bold text-white">Dard-E-Dil Ki Dastaan</p>
+            <p class="text-xs text-slate-400">Sonu Kumar • Label: Sahi Music Record Distribution</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="text-[10px] text-slate-400 block">JioTune / CRBT Hook</span>
+          <span class="text-xs font-mono text-amber-400 font-semibold">00:45 • Code: SMR-89412</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 FEATURE CARDS -->
+    <section class="max-w-6xl mx-auto px-4 py-10">
+      <div class="text-center mb-8">
+        <span class="text-[11px] font-bold tracking-widest uppercase text-indigo-400">The Complete Artist Suite</span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Everything You Need to Grow Your Music</h3>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">Comprehensive artist and record label distribution tools built for independent singers, AI creators, and music producers across India.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="card-bg p-5 rounded-2xl">
+          <div class="flex justify-between items-center mb-3">
+            <span class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+            <span class="text-[10px] bg-emerald-500/15 text-emerald-300 px-2.5 py-1 rounded-full">100% Free Forever</span>
+          </div>
+          <h4 class="font-bold text-white text-base">Zero Upfront & No Annual Fees</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Distribution, ISRC codes, UPC barcodes and store delivery at ₹0. No renewal charges, no revenue cut on the free plan — ever.</p>
+        </div>
+
+        <div class="card-bg p-5 rounded-2xl">
+          <div class="flex justify-between items-center mb-3">
+            <span class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-robot"></i></span>
+            <span class="text-[10px] bg-indigo-500/15 text-indigo-300 px-2.5 py-1 rounded-full">AI + Original</span>
+          </div>
+          <h4 class="font-bold text-white text-base">Original & AI Song Distribution</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Release human-made or AI-assisted tracks alike. Our audio engineers review every master for quality before it reaches 150+ global stores.</p>
+        </div>
+
+        <div class="card-bg p-5 rounded-2xl">
+          <div class="flex justify-between items-center mb-3">
+            <span class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-barcode"></i></span>
+            <span class="text-[10px] bg-amber-500/15 text-amber-300 px-2.5 py-1 rounded-full">Auto-Assigned</span>
+          </div>
+          <h4 class="font-bold text-white text-base">Free ISRC, UPC & JioTunes</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Every release gets an official INSMR26-series ISRC, an EAN-13 UPC, and a free JioTunes / CRBT caller-tune hook for Indian audiences.</p>
+        </div>
+
+        <div class="card-bg p-5 rounded-2xl">
+          <div class="flex justify-between items-center mb-3">
+            <span class="w-9 h-9 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center"><i class="fa-brands fa-youtube"></i></span>
+            <span class="text-[10px] bg-red-500/15 text-red-300 px-2.5 py-1 rounded-full">Monetize</span>
+          </div>
+          <h4 class="font-bold text-white text-base">YouTube Content ID Protection</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Acoustic fingerprinting claims and monetizes unauthorized uploads worldwide — with a whitelist so your own channels are never claimed.</p>
+        </div>
+
+        <div class="card-bg p-5 rounded-2xl">
+          <div class="flex justify-between items-center mb-3">
+            <span class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center"><i class="fa-solid fa-wallet"></i></span>
+            <span class="text-[10px] bg-purple-500/15 text-purple-300 px-2.5 py-1 rounded-full">100% Artist Share</span>
+          </div>
+          <h4 class="font-bold text-white text-base">Transparent Royalties & Splits</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Track per-store earnings in ₹ or $, set collaborator split sheets, and withdraw instantly via UPI, IMPS/NEFT or PayPal.</p>
+        </div>
+
+        <div class="card-bg p-5 rounded-2xl">
+          <div class="flex justify-between items-center mb-3">
+            <span class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-link"></i></span>
+            <span class="text-[10px] bg-cyan-500/15 text-cyan-300 px-2.5 py-1 rounded-full">Grow Fans</span>
+          </div>
+          <h4 class="font-bold text-white text-base">Smart Links & Editorial Pitch</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Generate shareable bio links with one-tap streaming buttons and pitch your release to Spotify editorial playlist teams in one click.</p>
+        </div>
+      </div>
+
+      <!-- FINAL CTA -->
+      <div class="card-bg mt-10 p-8 rounded-3xl text-center">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white">Ready to release your first song today?</h3>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">Join thousands of independent artists distributing with Sahi Music Record — free forever, powered by ASUPX Technologies.</p>
+        <button onclick="openAuth('register')" class="mt-5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-8 py-3 rounded-xl shadow-lg shadow-indigo-600/30 transition active:scale-95">
+          Create Your Free Artist Account →
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MAIN APP LAYOUT (visible after login) -->
+  <div id="app-shell" class="hidden flex-1 flex flex-col">
+  <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col md:flex-row gap-6 p-4 md:p-6">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="w-full md:w-64 shrink-0 space-y-4">
+      <div class="glass rounded-2xl p-2.5 space-y-1">
+        <button onclick="switchTab('dashboard')" id="btn-dashboard" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <i class="fa-solid fa-chart-pie w-4 text-center"></i>
+          <span>Dashboard & Analytics</span>
+        </button>
+        <button onclick="switchTab('upload')" id="btn-upload" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <i class="fa-solid fa-compact-disc w-4 text-center"></i>
+          <span>Distribute Music</span>
+        </button>
+        <button onclick="switchTab('catalog')" id="btn-catalog" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <i class="fa-solid fa-music w-4 text-center"></i>
+          <span>My Catalog & ISRCs</span>
+        </button>
+        <button onclick="switchTab('royalties')" id="btn-royalties" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <i class="fa-solid fa-wallet w-4 text-center"></i>
+          <span>Royalties & Splits</span>
+        </button>
+        <button onclick="switchTab('rights')" id="btn-rights" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <i class="fa-brands fa-youtube w-4 text-center"></i>
+          <span>Content ID & Rights</span>
+        </button>
+        <button onclick="switchTab('promo')" id="btn-promo" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <i class="fa-solid fa-link w-4 text-center"></i>
+          <span>Smart Links & Pitch</span>
+        </button>
+        <button onclick="switchTab('admin')" id="btn-admin" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <i class="fa-solid fa-shield-halved w-4 text-center"></i>
+          <span>Label Admin Panel</span>
+        </button>
+      </div>
+
+      <!-- LEADERSHIP CARD -->
+      <div class="glass rounded-2xl p-4 border border-amber-500/20 bg-gradient-to-b from-amber-500/[0.04] to-transparent">
+        <p class="text-[11px] uppercase tracking-wider text-amber-400 font-bold mb-2 flex items-center justify-between">
+          <span>Executive Board</span>
+          <i class="fa-solid fa-award text-amber-400"></i>
+        </p>
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between items-center">
+            <span class="text-slate-400">Founder:</span>
+            <span class="font-semibold text-white">Sonu Kumar</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-slate-400">Co-Founder:</span>
+            <span class="font-semibold text-white">Karan Kumar</span>
+          </div>
+          <div class="pt-2 border-t border-white/10">
+            <span class="text-slate-400 block text-[10px]">Tech & Distribution Partner:</span>
+            <span class="font-bold text-amber-300 flex items-center gap-1.5 mt-0.5">
+              <i class="fa-solid fa-microchip text-xs"></i> ASUPX Technologies
+            </span>
+            <span class="text-[10px] text-slate-500 block mt-1">Contract: SM-ASUPX-2026-9901</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR LOGOUT -->
+      <button onclick="logout()" class="w-full flex items-center justify-center gap-2 glass rounded-2xl px-4 py-3 text-sm font-semibold text-rose-300 hover:text-white hover:bg-rose-600/20 border border-rose-500/25 transition">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+
+      <!-- SYSTEM STATUS WIDGET -->
+      <div class="glass rounded-2xl p-3.5 border border-white/5 text-xs text-slate-400 space-y-2">
+        <div class="flex justify-between items-center text-[11px]">
+          <span>DDEX Feeds:</span>
+          <span class="text-emerald-400 font-semibold flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Active
+          </span>
+        </div>
+        <div class="flex justify-between items-center text-[11px]">
+          <span>Auto-ISRC Prefix:</span>
+          <span class="font-mono text-amber-400">INSMR26...</span>
+        </div>
+        <div class="flex justify-between items-center text-[11px]">
+          <span>Artist Revenue Share:</span>
+          <span class="text-pink-400 font-semibold">100% Net Royalty</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="flex-1 min-w-0">
+
+      <!-- ============================================================ -->
+      <!-- 1. DASHBOARD TAB                                             -->
+      <!-- ============================================================ -->
+      <section id="tab-dashboard" class="tab-content active space-y-6">
+        <div class="flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight">Welcome to Sahi Music Record</h2>
+            <p class="text-sm text-slate-400">Real-time streaming performance & global store delivery overview.</p>
+          </div>
+          <span class="text-xs bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl text-slate-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-network-wired text-amber-400"></i>
+            Powered by <strong>ASUPX Technologies</strong>
+          </span>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass p-5 rounded-2xl relative overflow-hidden group">
+            <div class="absolute -right-3 -bottom-3 w-20 h-20 bg-amber-500/10 rounded-full blur-xl pointer-events-none"></div>
+            <p class="text-xs text-slate-400 font-medium">Total Streams</p>
+            <h3 class="text-2xl font-extrabold mt-1 text-white" id="stat-streams">1,482,910</h3>
+            <span class="text-xs text-emerald-400 flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-arrow-trend-up"></i> +18.4% this month
+            </span>
+          </div>
+
+          <div class="glass p-5 rounded-2xl relative overflow-hidden group">
+            <div class="absolute -right-3 -bottom-3 w-20 h-20 bg-emerald-500/10 rounded-full blur-xl pointer-events-none"></div>
+            <p class="text-xs text-slate-400 font-medium">Available Royalty</p>
+            <h3 class="text-2xl font-extrabold mt-1 text-amber-400" id="stat-balance">₹84,520.00</h3>
+            <span class="text-xs text-slate-400 mt-1 block">100% Artist Share Plan</span>
+          </div>
+
+          <div class="glass p-5 rounded-2xl relative overflow-hidden group">
+            <div class="absolute -right-3 -bottom-3 w-20 h-20 bg-pink-500/10 rounded-full blur-xl pointer-events-none"></div>
+            <p class="text-xs text-slate-400 font-medium">Live Releases</p>
+            <h3 class="text-2xl font-extrabold mt-1 text-pink-400" id="stat-releases">3</h3>
+            <span class="text-xs text-slate-400 mt-1 block">Delivered to 150+ Stores</span>
+          </div>
+
+          <div class="glass p-5 rounded-2xl relative overflow-hidden group">
+            <div class="absolute -right-3 -bottom-3 w-20 h-20 bg-purple-500/10 rounded-full blur-xl pointer-events-none"></div>
+            <p class="text-xs text-slate-400 font-medium">Content ID Claims</p>
+            <h3 class="text-2xl font-extrabold mt-1 text-purple-400">412 Videos</h3>
+            <span class="text-xs text-emerald-400 flex items-center gap-1 mt-1">
+              <i class="fa-brands fa-youtube"></i> Monetizing on YouTube
+            </span>
+          </div>
+        </div>
+
+        <!-- QUICK ACTIONS BAR -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button onclick="switchTab('upload')" class="glass p-3.5 rounded-xl text-left hover:border-amber-500/40 transition group">
+            <i class="fa-solid fa-cloud-arrow-up text-amber-400 text-lg mb-1 group-hover:scale-110 transition block"></i>
+            <span class="font-bold text-white text-xs block">Distribute Track</span>
+            <span class="text-[11px] text-slate-400">Release to 150+ stores</span>
+          </button>
+          <button onclick="openPayoutModal()" class="glass p-3.5 rounded-xl text-left hover:border-emerald-500/40 transition group">
+            <i class="fa-solid fa-money-bill-transfer text-emerald-400 text-lg mb-1 group-hover:scale-110 transition block"></i>
+            <span class="font-bold text-white text-xs block">Withdraw Royalty</span>
+            <span class="text-[11px] text-slate-400">Direct UPI / Bank Transfer</span>
+          </button>
+          <button onclick="switchTab('promo')" class="glass p-3.5 rounded-xl text-left hover:border-pink-500/40 transition group">
+            <i class="fa-solid fa-share-nodes text-pink-400 text-lg mb-1 group-hover:scale-110 transition block"></i>
+            <span class="font-bold text-white text-xs block">Smart Bio Links</span>
+            <span class="text-[11px] text-slate-400">Pre-save & landing page</span>
+          </button>
+          <button onclick="switchTab('rights')" class="glass p-3.5 rounded-xl text-left hover:border-purple-500/40 transition group">
+            <i class="fa-brands fa-youtube text-purple-400 text-lg mb-1 group-hover:scale-110 transition block"></i>
+            <span class="font-bold text-white text-xs block">Content ID Whitelist</span>
+            <span class="text-[11px] text-slate-400">Protect YouTube creators</span>
+          </button>
+        </div>
+
+        <!-- STORE BREAKDOWN & STREAMING CHART -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- STORE BREAKDOWN (2 Cols) -->
+          <div class="glass p-6 rounded-2xl lg:col-span-2 space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="font-bold text-lg text-white">Top Performing DSP Platforms</h3>
+              <span class="text-xs text-slate-400">Updated hourly via ASUPX</span>
+            </div>
+            <div class="space-y-4 text-sm">
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="flex items-center gap-2"><i class="fa-brands fa-spotify text-emerald-400 text-base"></i> Spotify</span>
+                  <span class="font-semibold text-slate-200">42% (622,822 streams)</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-emerald-500 to-emerald-400 h-2.5 rounded-full" style="width: 42%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="flex items-center gap-2"><i class="fa-solid fa-music text-cyan-400 text-base"></i> JioSaavn & Wynk</span>
+                  <span class="font-semibold text-slate-200">31% (459,702 streams)</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-cyan-500 to-cyan-400 h-2.5 rounded-full" style="width: 31%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="flex items-center gap-2"><i class="fa-brands fa-youtube text-red-500 text-base"></i> YouTube Music & Content ID</span>
+                  <span class="font-semibold text-slate-200">18% (266,923 streams)</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-red-500 to-red-400 h-2.5 rounded-full" style="width: 18%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="flex items-center gap-2"><i class="fa-brands fa-apple text-pink-400 text-base"></i> Apple Music & Instagram Reels</span>
+                  <span class="font-semibold text-slate-200">9% (133,463 streams)</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-pink-500 to-purple-500 h-2.5 rounded-full" style="width: 9%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Geographic listeners -->
+            <div class="pt-4 border-t border-white/5">
+              <h4 class="text-xs uppercase font-bold tracking-wider text-slate-400 mb-3">Top Global Listener Territories</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs text-center">
+                <div class="bg-white/[0.02] border border-white/5 p-2 rounded-xl">
+                  <span class="block text-slate-400 text-[10px]">India (IN)</span>
+                  <strong class="text-white font-bold">74%</strong>
+                </div>
+                <div class="bg-white/[0.02] border border-white/5 p-2 rounded-xl">
+                  <span class="block text-slate-400 text-[10px]">USA (US)</span>
+                  <strong class="text-amber-400 font-bold">12%</strong>
+                </div>
+                <div class="bg-white/[0.02] border border-white/5 p-2 rounded-xl">
+                  <span class="block text-slate-400 text-[10px]">UK (GB)</span>
+                  <strong class="text-cyan-400 font-bold">6%</strong>
+                </div>
+                <div class="bg-white/[0.02] border border-white/5 p-2 rounded-xl">
+                  <span class="block text-slate-400 text-[10px]">UAE & Gulf</span>
+                  <strong class="text-pink-400 font-bold">5%</strong>
+                </div>
+                <div class="bg-white/[0.02] border border-white/5 p-2 rounded-xl">
+                  <span class="block text-slate-400 text-[10px]">Canada (CA)</span>
+                  <strong class="text-purple-400 font-bold">3%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ASUPX TECH & INGEST FEED (1 Col) -->
+          <div class="glass p-6 rounded-2xl flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
+                  <i class="fa-solid fa-satellite-dish"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-white text-sm">ASUPX Distribution Engine</h4>
+                  <p class="text-[11px] text-emerald-400">DDEX 4.3 Automated Feeds Active</p>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-xs">
+                <div class="p-3 bg-white/[0.02] border border-white/5 rounded-xl">
+                  <div class="flex justify-between text-slate-400 mb-1">
+                    <span>Store Delivery SLA:</span>
+                    <strong class="text-white">24 - 48 Hours</strong>
+                  </div>
+                  <div class="flex justify-between text-slate-400 mb-1">
+                    <span>Audio Master Format:</span>
+                    <strong class="text-amber-300 font-mono">24-bit / 48kHz WAV</strong>
+                  </div>
+                  <div class="flex justify-between text-slate-400">
+                    <span>Content ID Fingerprint:</span>
+                    <strong class="text-emerald-400">Active (YouTube / TikTok)</strong>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Live System Logs</p>
+                  <div class="text-[11px] space-y-1.5 text-slate-400 font-mono bg-black/40 p-3 rounded-xl border border-white/5 max-h-40 overflow-y-auto">
+                    <p class="text-emerald-400">> [DDEX] 'Tere Naal Ishqa' ingested by JioSaavn</p>
+                    <p class="text-slate-400">> [CID] 18 new YouTube Shorts monetized</p>
+                    <p class="text-amber-400">> [SPOTIFY] Added to 'Desi Pop Hits' editorial</p>
+                    <p class="text-slate-400">> [ROYALTY] Cleared ₹21,340 from Apple Music</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="switchTab('upload')" class="w-full bg-gradient-to-r from-amber-500 to-pink-600 hover:opacity-90 py-2.5 rounded-xl text-xs font-semibold text-white shadow transition">
+              <i class="fa-solid fa-plus mr-1"></i> Upload New Track
+            </button>
+          </div>
+        </div>
+
+        <!-- RECENT CATALOG RELEASES TABLE -->
+        <div class="glass p-6 rounded-2xl space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h3 class="font-bold text-lg text-white">Active Releases & Streaming Analytics</h3>
+              <p class="text-xs text-slate-400">Direct metrics reported from global stores.</p>
+            </div>
+            <button onclick="switchTab('catalog')" class="text-xs text-amber-400 hover:underline font-semibold flex items-center gap-1">
+              <span>View All Releases</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-white/10 text-xs text-slate-400 uppercase tracking-wider">
+                  <th class="py-3 px-4 font-semibold">Track & Artist</th>
+                  <th class="py-3 px-4 font-semibold">ISRC</th>
+                  <th class="py-3 px-4 font-semibold">Streams</th>
+                  <th class="py-3 px-4 font-semibold">Earned</th>
+                  <th class="py-3 px-4 font-semibold">Distribution Status</th>
+                  <th class="py-3 px-4 font-semibold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-recent-releases">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 2. DISTRIBUTE MUSIC (UPLOAD WIZARD) TAB                      -->
+      <!-- ============================================================ -->
+      <section id="tab-upload" class="tab-content space-y-6">
+        <div class="flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight">Distribute New Music</h2>
+            <p class="text-sm text-slate-400">Ingest your track to 150+ stores worldwide via the ASUPX DDEX pipeline.</p>
+          </div>
+          <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1.5 rounded-xl font-medium">
+            <i class="fa-solid fa-bolt mr-1"></i> Instant ISRC & UPC Allocation
+          </span>
+        </div>
+
+        <!-- STEPPER HEADER -->
+        <div class="glass p-4 rounded-2xl">
+          <div class="flex flex-wrap justify-between items-center gap-4 text-xs font-semibold">
+            <div id="step-indicator-1" class="step-item active flex items-center gap-2 cursor-pointer" onclick="goToWizardStep(1)">
+              <div class="step-circle w-7 h-7 rounded-full border-2 border-amber-500 flex items-center justify-center font-bold text-xs">1</div>
+              <span>Metadata</span>
+            </div>
+            <div class="hidden sm:block text-slate-600"><i class="fa-solid fa-chevron-right text-[10px]"></i></div>
+            
+            <div id="step-indicator-2" class="step-item flex items-center gap-2 opacity-50 cursor-pointer" onclick="goToWizardStep(2)">
+              <div class="step-circle w-7 h-7 rounded-full border-2 border-slate-600 flex items-center justify-center font-bold text-xs">2</div>
+              <span>Audio & Art</span>
+            </div>
+            <div class="hidden sm:block text-slate-600"><i class="fa-solid fa-chevron-right text-[10px]"></i></div>
+            
+            <div id="step-indicator-3" class="step-item flex items-center gap-2 opacity-50 cursor-pointer" onclick="goToWizardStep(3)">
+              <div class="step-circle w-7 h-7 rounded-full border-2 border-slate-600 flex items-center justify-center font-bold text-xs">3</div>
+              <span>150+ DSPs</span>
+            </div>
+            <div class="hidden sm:block text-slate-600"><i class="fa-solid fa-chevron-right text-[10px]"></i></div>
+            
+            <div id="step-indicator-4" class="step-item flex items-center gap-2 opacity-50 cursor-pointer" onclick="goToWizardStep(4)">
+              <div class="step-circle w-7 h-7 rounded-full border-2 border-slate-600 flex items-center justify-center font-bold text-xs">4</div>
+              <span>Content ID</span>
+            </div>
+            <div class="hidden sm:block text-slate-600"><i class="fa-solid fa-chevron-right text-[10px]"></i></div>
+
+            <div id="step-indicator-5" class="step-item flex items-center gap-2 opacity-50 cursor-pointer" onclick="goToWizardStep(5)">
+              <div class="step-circle w-7 h-7 rounded-full border-2 border-slate-600 flex items-center justify-center font-bold text-xs">5</div>
+              <span>Review & Ingest</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 1: METADATA -->
+        <div id="wizard-step-1" class="glass p-6 rounded-2xl space-y-5">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-amber-400"></i>
+            <span>Track & Release Metadata</span>
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Song / Release Title *</label>
+              <input type="text" id="wiz-title" value="Heeriye Ni" placeholder="e.g. Heeriye Ni" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Primary Artist *</label>
+              <input type="text" id="wiz-artist" value="Sonu Kumar" placeholder="e.g. Sonu Kumar" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Featured Artist(s)</label>
+              <input type="text" id="wiz-featured" placeholder="e.g. Karan Kumar, DJ ASUPX" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Primary Genre *</label>
+              <select id="wiz-genre" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-400">
+                <option value="Punjabi Pop">Punjabi Pop</option>
+                <option value="Desi Hip-Hop">Desi Hip-Hop / Drill</option>
+                <option value="Bollywood Romantic">Bollywood Romantic</option>
+                <option value="Devotional / Folk">Devotional / Folk Fusion</option>
+                <option value="Sufi Acoustic">Sufi Acoustic</option>
+                <option value="Haryanvi Pop">Haryanvi Urban</option>
+                <option value="Lo-Fi Beats">Lo-Fi Beats</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Language *</label>
+              <select id="wiz-lang" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-400">
+                <option value="Punjabi">Punjabi</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Haryanvi">Haryanvi</option>
+                <option value="Bhojpuri">Bhojpuri</option>
+                <option value="English">English</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Release Date *</label>
+              <input type="date" id="wiz-date" value="2026-12-15" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div class="sm:col-span-2 flex items-center gap-3 p-3 bg-white/[0.02] border border-white/5 rounded-xl">
+              <input type="checkbox" id="wiz-explicit" class="w-4 h-4 rounded text-amber-500 focus:ring-0" />
+              <label for="wiz-explicit" class="text-slate-300 cursor-pointer">
+                <strong>Explicit Content Warning:</strong> Contains mature themes or explicit lyrics (adds parental advisory badge).
+              </label>
+            </div>
+
+            <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-amber-500/[0.03] border border-amber-500/20 rounded-xl">
+              <div>
+                <span class="text-slate-400 block text-[11px]">Record Label:</span>
+                <strong class="text-white text-xs">Sahi Music Record</strong>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-[11px]">Copyright Line (P & C):</span>
+                <strong class="text-amber-300 text-xs">℗ & © 2026 Sahi Music Record / ASUPX Technologies</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-4 border-t border-white/10">
+            <button onclick="goToWizardStep(2)" class="bg-gradient-to-r from-amber-500 to-pink-600 text-white font-semibold px-6 py-2.5 rounded-xl shadow text-xs hover:opacity-90 transition">
+              Next: Audio & Artwork <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: AUDIO & ARTWORK -->
+        <div id="wizard-step-2" class="glass p-6 rounded-2xl space-y-5 hidden">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-photo-film text-pink-400"></i>
+            <span>Master Audio & Cover Artwork</span>
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+            
+            <!-- Cover Art Upload -->
+            <div class="space-y-3">
+              <label class="block text-slate-300 font-semibold">Square Cover Artwork (3000 x 3000px, RGB)</label>
+              <div id="art-preview-box" class="w-full aspect-square max-w-[280px] mx-auto rounded-2xl border-2 border-dashed border-white/20 hover:border-amber-400/50 flex flex-col items-center justify-center p-6 text-center cursor-pointer transition relative bg-slate-900/40">
+                <i class="fa-solid fa-cloud-arrow-up text-3xl text-amber-400 mb-2"></i>
+                <p class="font-bold text-white text-xs">Click or drag cover artwork</p>
+                <p class="text-[11px] text-slate-400 mt-1">JPG or PNG • Minimum 3000x3000px</p>
+                <input type="file" id="wiz-art-file" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" onchange="handleArtworkUpload(event)" />
+              </div>
+              <p class="text-[11px] text-slate-500 text-center">Store guideline: No blurry images, social handles, or store logos on artwork.</p>
+            </div>
+
+            <!-- Master Audio File Upload -->
+            <div class="space-y-4">
+              <div>
+                <label class="block text-slate-300 font-semibold mb-2">Master Audio Recording (Lossless WAV or FLAC)</label>
+                <div class="border-2 border-dashed border-white/20 hover:border-emerald-400/50 rounded-2xl p-6 text-center bg-slate-900/40 cursor-pointer relative transition">
+                  <i class="fa-solid fa-music text-3xl text-emerald-400 mb-2"></i>
+                  <p class="font-bold text-white text-xs">Drop Master WAV / FLAC / MP3 file here</p>
+                  <p class="text-[11px] text-slate-400 mt-1">16-bit or 24-bit • 44.1kHz or 48kHz recommended</p>
+                  <input type="file" id="wiz-audio-file" accept="audio/*" class="absolute inset-0 opacity-0 cursor-pointer" onchange="handleAudioUpload(event)" />
+                </div>
+                <div id="audio-file-info" class="mt-3">
+                  <!-- File info placed here -->
+                </div>
+              </div>
+
+              <!-- Auto ISRC & UPC Generator -->
+              <div class="bg-white/[0.02] border border-white/5 p-4 rounded-xl space-y-3">
+                <span class="text-xs uppercase font-bold text-amber-400 tracking-wider block">Sound Recording Identifiers</span>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-slate-400 text-[11px] mb-1">Assigned ISRC Code:</label>
+                    <input type="text" id="wiz-isrc" value="INSMR2600108" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-amber-300 font-mono text-xs font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-slate-400 text-[11px] mb-1">Assigned UPC / EAN:</label>
+                    <input type="text" id="wiz-upc" value="890456123008" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono text-xs font-bold" />
+                  </div>
+                </div>
+                <p class="text-[10px] text-slate-500">Official Indian Sound Recording Code prefix assigned under Sahi Music Record membership.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between pt-4 border-t border-white/10">
+            <button onclick="goToWizardStep(1)" class="bg-white/5 hover:bg-white/10 text-slate-300 font-semibold px-4 py-2.5 rounded-xl text-xs transition">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Back
+            </button>
+            <button onclick="goToWizardStep(3)" class="bg-gradient-to-r from-amber-500 to-pink-600 text-white font-semibold px-6 py-2.5 rounded-xl shadow text-xs hover:opacity-90 transition">
+              Next: Select 150+ DSPs <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: STORES & DSPS -->
+        <div id="wizard-step-3" class="glass p-6 rounded-2xl space-y-5 hidden">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-globe text-cyan-400"></i>
+                <span>Global Store Selection (150+ Platforms)</span>
+              </h3>
+              <p class="text-xs text-slate-400">Deliver simultaneously across global streaming and regional Indian telco networks.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="toggleAllStores(true)" class="bg-white/5 hover:bg-white/10 text-amber-300 text-xs px-3 py-1.5 rounded-lg border border-amber-500/20 transition">Select All</button>
+              <button onclick="toggleAllStores(false)" class="bg-white/5 hover:bg-white/10 text-slate-400 text-xs px-3 py-1.5 rounded-lg border border-white/10 transition">Deselect All</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 text-xs">
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-emerald-500 focus:ring-0" />
+              <i class="fa-brands fa-spotify text-emerald-400 text-lg"></i>
+              <span class="font-semibold text-white">Spotify</span>
+            </label>
+
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-cyan-500 focus:ring-0" />
+              <i class="fa-solid fa-music text-cyan-400 text-lg"></i>
+              <span class="font-semibold text-white">JioSaavn</span>
+            </label>
+
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-blue-500 focus:ring-0" />
+              <i class="fa-solid fa-play text-blue-400 text-lg"></i>
+              <span class="font-semibold text-white">Wynk Music</span>
+            </label>
+
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-red-500 focus:ring-0" />
+              <i class="fa-brands fa-youtube text-red-500 text-lg"></i>
+              <span class="font-semibold text-white">YouTube Music</span>
+            </label>
+
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-pink-500 focus:ring-0" />
+              <i class="fa-brands fa-apple text-pink-400 text-lg"></i>
+              <span class="font-semibold text-white">Apple Music</span>
+            </label>
+
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-amber-500 focus:ring-0" />
+              <i class="fa-brands fa-amazon text-amber-500 text-lg"></i>
+              <span class="font-semibold text-white">Amazon Music</span>
+            </label>
+
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-yellow-500 focus:ring-0" />
+              <i class="fa-solid fa-headphones text-yellow-400 text-lg"></i>
+              <span class="font-semibold text-white">Gaana</span>
+            </label>
+
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-fuchsia-500 focus:ring-0" />
+              <i class="fa-brands fa-instagram text-fuchsia-400 text-lg"></i>
+              <span class="font-semibold text-white">Instagram Reels</span>
+            </label>
+
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-purple-500 focus:ring-0" />
+              <i class="fa-brands fa-tiktok text-purple-400 text-lg"></i>
+              <span class="font-semibold text-white">TikTok / ByteDance</span>
+            </label>
+
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-cyan-500 focus:ring-0" />
+              <i class="fa-solid fa-water text-cyan-400 text-lg"></i>
+              <span class="font-semibold text-white">Tidal Lossless</span>
+            </label>
+
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-indigo-500 focus:ring-0" />
+              <i class="fa-brands fa-deezer text-indigo-400 text-lg"></i>
+              <span class="font-semibold text-white">Deezer</span>
+            </label>
+
+            <label class="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 rounded-xl flex items-center gap-3 cursor-pointer transition">
+              <input type="checkbox" checked class="store-checkbox w-4 h-4 rounded text-orange-500 focus:ring-0" />
+              <i class="fa-solid fa-wave-square text-orange-400 text-lg"></i>
+              <span class="font-semibold text-white">Boomplay & Anghami</span>
+            </label>
+          </div>
+
+          <div class="flex justify-between pt-4 border-t border-white/10">
+            <button onclick="goToWizardStep(2)" class="bg-white/5 hover:bg-white/10 text-slate-300 font-semibold px-4 py-2.5 rounded-xl text-xs transition">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Back
+            </button>
+            <button onclick="goToWizardStep(4)" class="bg-gradient-to-r from-amber-500 to-pink-600 text-white font-semibold px-6 py-2.5 rounded-xl shadow text-xs hover:opacity-90 transition">
+              Next: Content ID & CRBT <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: RIGHTS & CONTENT ID -->
+        <div id="wizard-step-4" class="glass p-6 rounded-2xl space-y-5 hidden">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-purple-400"></i>
+            <span>Monetization & Fingerprinting Rights</span>
+          </h3>
+
+          <div class="space-y-4 text-xs">
+            <div class="p-4 bg-white/[0.02] border border-white/10 rounded-xl flex items-start gap-3">
+              <input type="checkbox" checked id="cid-yt" class="w-4 h-4 rounded text-red-500 focus:ring-0 mt-0.5" />
+              <div>
+                <label for="cid-yt" class="font-bold text-white block cursor-pointer">
+                  YouTube Official Content ID Enrollment
+                </label>
+                <p class="text-slate-400 mt-0.5">Automated acoustic fingerprinting. Any user uploading your audio in videos, shorts, or covers will generate ad royalties for Sahi Music Record.</p>
+              </div>
+            </div>
+
+            <div class="p-4 bg-white/[0.02] border border-white/10 rounded-xl flex items-start gap-3">
+              <input type="checkbox" checked id="cid-crbt" class="w-4 h-4 rounded text-amber-500 focus:ring-0 mt-0.5" />
+              <div>
+                <label for="cid-crbt" class="font-bold text-white block cursor-pointer">
+                  Caller Ring Back Tune (CRBT) for Indian Telcos
+                </label>
+                <p class="text-slate-400 mt-0.5">Make your track available as a caller tune on Jio, Airtel, and Vi (Vodafone Idea) subscribers across India.</p>
+              </div>
+            </div>
+
+            <div class="p-4 bg-white/[0.02] border border-white/10 rounded-xl flex items-start gap-3">
+              <input type="checkbox" checked id="cid-meta" class="w-4 h-4 rounded text-fuchsia-500 focus:ring-0 mt-0.5" />
+              <div>
+                <label for="cid-meta" class="font-bold text-white block cursor-pointer">
+                  Facebook & Instagram Music Library Sync
+                </label>
+                <p class="text-slate-400 mt-0.5">Direct integration with Meta Reels sound library with official artist link tag.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between pt-4 border-t border-white/10">
+            <button onclick="goToWizardStep(3)" class="bg-white/5 hover:bg-white/10 text-slate-300 font-semibold px-4 py-2.5 rounded-xl text-xs transition">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Back
+            </button>
+            <button onclick="goToWizardStep(5)" class="bg-gradient-to-r from-amber-500 to-pink-600 text-white font-semibold px-6 py-2.5 rounded-xl shadow text-xs hover:opacity-90 transition">
+              Next: Review & Submit <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 5: REVIEW & INGEST -->
+        <div id="wizard-step-5" class="glass p-6 rounded-2xl space-y-5 hidden">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span>Pre-Flight Inspection & ASUPX Ingestion</span>
+          </h3>
+
+          <div id="wizard-summary-card">
+            <!-- Summary card generated dynamically -->
+          </div>
+
+          <div class="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 space-y-1">
+            <div class="flex items-center gap-2 font-bold text-white">
+              <i class="fa-solid fa-shield-check"></i>
+              <span>ASUPX DDEX Compliance Check Passed</span>
+            </div>
+            <p>Your audio and metadata match ERN 4.3 standards. No copyright conflicts detected.</p>
+          </div>
+
+          <div class="flex justify-between items-center pt-4 border-t border-white/10">
+            <button onclick="goToWizardStep(4)" class="bg-white/5 hover:bg-white/10 text-slate-300 font-semibold px-4 py-2.5 rounded-xl text-xs transition">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Back
+            </button>
+            <button id="wiz-submit-btn" onclick="submitNewRelease()" class="bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 text-white font-extrabold px-8 py-3 rounded-xl shadow-xl shadow-amber-500/20 text-sm hover:opacity-90 transition transform active:scale-95">
+              <i class="fa-solid fa-paper-plane mr-2"></i> Submit to ASUPX Distribution Engine
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 3. MY CATALOG & ISRCS TAB                                    -->
+      <!-- ============================================================ -->
+      <section id="tab-catalog" class="tab-content space-y-6">
+        <div class="flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight">My Catalog & ISRCs</h2>
+            <p class="text-sm text-slate-400">Complete master recording database, ISRC identifiers, and store links.</p>
+          </div>
+          <span id="catalog-count-badge" class="text-xs bg-amber-500/10 text-amber-300 border border-amber-500/30 px-3 py-1.5 rounded-xl font-mono font-bold">
+            3 Releases
+          </span>
+        </div>
+
+        <!-- SEARCH & FILTER TOOLBAR -->
+        <div class="glass p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+          <div class="flex-1 min-w-[240px] relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+            <input type="text" id="catalog-search" placeholder="Search by title, artist, ISRC or UPC..." class="w-full bg-slate-900/90 border border-white/10 rounded-xl pl-9 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="flex items-center gap-3">
+            <select id="catalog-filter-status" onchange="renderCatalog()" class="bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+              <option value="all">All Statuses</option>
+              <option value="live">Live on Stores</option>
+              <option value="processing">Processing</option>
+            </select>
+
+            <button onclick="switchTab('upload')" class="bg-gradient-to-r from-amber-500 to-pink-600 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow">
+              <i class="fa-solid fa-plus mr-1"></i> Add Release
+            </button>
+          </div>
+        </div>
+
+        <!-- RELEASES GRID -->
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 4. ROYALTIES & SPLITS TAB                                    -->
+      <!-- ============================================================ -->
+      <section id="tab-royalties" class="tab-content space-y-6">
+        <div class="flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight">Royalties & Revenue Splits</h2>
+            <p class="text-sm text-slate-400">100% Artist Share Plan • Automated Split sheets & instant withdrawals.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="downloadEarningsReportCSV()" class="bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition">
+              <i class="fa-solid fa-download mr-1"></i> Download CSV Statement
+            </button>
+            <button onclick="openPayoutModal()" class="bg-gradient-to-r from-amber-500 to-emerald-600 hover:opacity-90 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow transition">
+              <i class="fa-solid fa-wallet mr-1"></i> Request Withdrawal
+            </button>
+          </div>
+        </div>
+
+        <!-- BALANCE CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="glass p-5 rounded-2xl border-l-4 border-amber-500">
+            <span class="text-xs text-slate-400 block font-medium">Available for Payout</span>
+            <h3 class="text-2xl font-extrabold text-amber-400 mt-1" id="royalty-available-balance">₹84,520.00</h3>
+            <span class="text-[11px] text-emerald-400 mt-1 block"><i class="fa-solid fa-bolt mr-1"></i>Instant UPI / IMPS Ready</span>
+          </div>
+
+          <div class="glass p-5 rounded-2xl border-l-4 border-cyan-500">
+            <span class="text-xs text-slate-400 block font-medium">Pending Store Clearing</span>
+            <h3 class="text-2xl font-extrabold text-cyan-400 mt-1" id="royalty-pending-balance">₹21,340.00</h3>
+            <span class="text-[11px] text-slate-400 mt-1 block">Scheduled for Dec 15 cycle</span>
+          </div>
+
+          <div class="glass p-5 rounded-2xl border-l-4 border-purple-500">
+            <span class="text-xs text-slate-400 block font-medium">Total Lifetime Earnings</span>
+            <h3 class="text-2xl font-extrabold text-purple-400 mt-1" id="royalty-lifetime-balance">₹3,42,890.00</h3>
+            <span class="text-[11px] text-slate-400 mt-1 block">100% disbursed without deductions</span>
+          </div>
+        </div>
+
+        <!-- SPLIT SHEET MANAGER -->
+        <div class="glass p-6 rounded-2xl space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-bold text-lg text-white">Automated Split Sheets (Smart Payout)</h3>
+              <p class="text-xs text-slate-400">Earnings automatically divide among vocalists, producers, and lyricists on payout.</p>
+            </div>
+            <span class="text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+              100% Sum Validated
+            </span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3.5 bg-white/[0.02] border border-white/5 rounded-xl flex items-center justify-between">
+              <div>
+                <span class="font-bold text-white block">Sonu Kumar</span>
+                <span class="text-slate-400 text-[11px]">Primary Artist / Lead Vocalist</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-amber-400 font-bold text-sm">60%</span>
+                <span class="text-slate-400">Direct to UPI (sonu.kumar@okaxis)</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 bg-white/[0.02] border border-white/5 rounded-xl flex items-center justify-between">
+              <div>
+                <span class="font-bold text-white block">Karan Kumar</span>
+                <span class="text-slate-400 text-[11px]">Co-Founder & Producer</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-pink-400 font-bold text-sm">25%</span>
+                <span class="text-slate-400">Direct to UPI (karan.kumar@upi)</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 bg-white/[0.02] border border-white/5 rounded-xl flex items-center justify-between">
+              <div>
+                <span class="font-bold text-white block">ASUPX Technologies / Beat Studio</span>
+                <span class="text-slate-400 text-[11px]">Music Production & Sound Engineering</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-cyan-400 font-bold text-sm">15%</span>
+                <span class="text-slate-400">Direct to ASUPX Media Hub</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYOUT HISTORY TABLE -->
+        <div class="glass p-6 rounded-2xl space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-lg text-white">Disbursement & Withdrawal History</h3>
+            <span class="text-xs text-slate-400">Audited by ASUPX Finance Engine</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-white/10 text-xs text-slate-400 uppercase tracking-wider">
+                  <th class="py-3 px-4 font-semibold">Txn ID</th>
+                  <th class="py-3 px-4 font-semibold">Date</th>
+                  <th class="py-3 px-4 font-semibold">Amount</th>
+                  <th class="py-3 px-4 font-semibold">Method / Destination</th>
+                  <th class="py-3 px-4 font-semibold">Status</th>
+                  <th class="py-3 px-4 font-semibold">Reference</th>
+                </tr>
+              </thead>
+              <tbody id="payouts-history-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 5. CONTENT ID & RIGHTS TAB                                   -->
+      <!-- ============================================================ -->
+      <section id="tab-rights" class="tab-content space-y-6">
+        <div class="flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight">YouTube Content ID & Rights Protection</h2>
+            <p class="text-sm text-slate-400">Manage acoustic fingerprinting, whitelist creator channels, and handle dispute claims.</p>
+          </div>
+          <span class="text-xs bg-red-500/10 text-red-400 border border-red-500/30 px-3 py-1.5 rounded-xl font-medium">
+            <i class="fa-brands fa-youtube mr-1"></i> Partner Rights Engine Active
+          </span>
+        </div>
+
+        <!-- CONTENT ID OVERVIEW -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="glass p-5 rounded-2xl">
+            <span class="text-xs text-slate-400 block font-medium">Claimed Third-Party Videos</span>
+            <h3 class="text-2xl font-extrabold text-white mt-1">412 Videos</h3>
+            <span class="text-xs text-emerald-400 mt-1 block">Monetizing across 14 countries</span>
+          </div>
+
+          <div class="glass p-5 rounded-2xl">
+            <span class="text-xs text-slate-400 block font-medium">YouTube Ad Royalties</span>
+            <h3 class="text-2xl font-extrabold text-amber-400 mt-1">₹18,420.00</h3>
+            <span class="text-xs text-slate-400 mt-1 block">Directed to Sahi Music Record</span>
+          </div>
+
+          <div class="glass p-5 rounded-2xl">
+            <span class="text-xs text-slate-400 block font-medium">Whitelisted Channels</span>
+            <h3 class="text-2xl font-extrabold text-purple-400 mt-1">4 Channels</h3>
+            <span class="text-xs text-slate-400 mt-1 block">Zero copyright strike guarantee</span>
+          </div>
+        </div>
+
+        <!-- WHITELIST CHANNEL TOOL -->
+        <div class="glass p-6 rounded-2xl space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h3 class="font-bold text-lg text-white">YouTube Channel Whitelist Hub</h3>
+              <p class="text-xs text-slate-400">Whitelist artist or promoter channels so their videos do not receive automated Content ID claims.</p>
+            </div>
+          </div>
+
+          <!-- Add Form -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="whitelist-handle-input" placeholder="YouTube Handle (e.g. @SahiMusicLive)" class="bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <input type="text" id="whitelist-name-input" placeholder="Channel Display Name" class="bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <button onclick="addWhitelistChannel()" class="bg-gradient-to-r from-red-600 to-amber-600 text-white font-semibold text-xs px-4 py-2 rounded-xl shadow hover:opacity-90 transition">
+              <i class="fa-solid fa-plus mr-1"></i> Whitelist Channel
+            </button>
+          </div>
+
+          <!-- List -->
+          <div id="whitelist-channels-list" class="space-y-2.5 pt-2">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- CLAIM DISPUTE & LOOKUP TOOL -->
+        <div class="glass p-6 rounded-2xl space-y-4">
+          <h3 class="font-bold text-lg text-white">Claim Lookup & Dispute Resolution</h3>
+          <p class="text-xs text-slate-400">Search any YouTube URL or Video ID to verify acoustic fingerprint match or instantly release claim for collaborator.</p>
+          
+          <div class="flex gap-2">
+            <input type="text" id="dispute-video-id" placeholder="Paste YouTube Video URL or ID (e.g. https://youtube.com/watch?v=dQw4w9WgXcQ)" class="flex-1 bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <button onclick="lookupDisputeClaim()" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-5 py-2 rounded-xl border border-white/10 transition">
+              <i class="fa-solid fa-magnifying-glass mr-1"></i> Search Claim
+            </button>
+          </div>
+
+          <div id="dispute-result-box" class="hidden">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 6. SMART LINKS & PITCH TAB                                   -->
+      <!-- ============================================================ -->
+      <section id="tab-promo" class="tab-content space-y-6">
+        <div class="flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight">Smart Links & Editorial Pitch</h2>
+            <p class="text-sm text-slate-400">Generate viral pre-save landing pages and curated Spotify editorial pitch proposals.</p>
+          </div>
+          <span class="text-xs bg-pink-500/10 text-pink-400 border border-pink-500/30 px-3 py-1.5 rounded-xl font-medium">
+            <i class="fa-solid fa-share-nodes mr-1"></i> Bio Link Builder
+          </span>
+        </div>
+
+        <!-- TRACK SELECTOR -->
+        <div class="glass p-4 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-slate-400 font-semibold">Select Release:</span>
+            <select id="promo-track-select" onchange="onPromoTrackChange()" class="bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400 min-w-[240px]">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copyToClipboard(document.getElementById('smartlink-slug')?.value, 'Smart Link URL copied!')" class="bg-gradient-to-r from-amber-500 to-pink-600 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow transition">
+              <i class="fa-regular fa-copy mr-1"></i> Copy Smart Link
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          
+          <!-- SMART LINK INTERACTIVE PREVIEW MOCKUP -->
+          <div class="glass p-6 rounded-2xl flex flex-col items-center">
+            <span class="text-xs uppercase font-bold text-amber-400 tracking-wider mb-4">Live Smart Link Preview (Mobile Web)</span>
+            
+            <!-- Smartphone Shell -->
+            <div class="w-full max-w-[320px] bg-slate-950 border-4 border-slate-800 rounded-[36px] p-5 shadow-2xl relative overflow-hidden text-center text-slate-200">
+              <div class="w-24 h-4 bg-slate-800 rounded-full mx-auto mb-4"></div>
+
+              <!-- Artwork -->
+              <div id="smartlink-cover" class="w-36 h-36 mx-auto rounded-2xl shadow-xl flex items-center justify-center text-white mb-3" style="background: linear-gradient(135deg, #f59e0b, #ec4899)">
+                <i class="fa-solid fa-compact-disc text-4xl opacity-80"></i>
+              </div>
+
+              <h4 id="smartlink-title" class="text-base font-extrabold text-white">Tere Naal Ishqa</h4>
+              <p id="smartlink-artist" class="text-xs text-slate-400 mb-1">Sonu Kumar ft. Neha Verma</p>
+              <span class="text-[10px] text-amber-400 font-bold block mb-4">Sahi Music Record • Stream Now</span>
+
+              <!-- Store Buttons inside preview -->
+              <div class="space-y-2 text-xs">
+                <a href="https://open.spotify.com" target="_blank" class="w-full bg-white/10 hover:bg-white/20 p-2.5 rounded-xl flex items-center justify-between text-white font-medium transition">
+                  <span class="flex items-center gap-2"><i class="fa-brands fa-spotify text-emerald-400"></i> Spotify</span>
+                  <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-bold">Play</span>
+                </a>
+                <a href="https://www.jiosaavn.com" target="_blank" class="w-full bg-white/10 hover:bg-white/20 p-2.5 rounded-xl flex items-center justify-between text-white font-medium transition">
+                  <span class="flex items-center gap-2"><i class="fa-solid fa-music text-cyan-400"></i> JioSaavn</span>
+                  <span class="text-[10px] bg-cyan-500/20 text-cyan-400 px-2 py-0.5 rounded font-bold">Listen</span>
+                </a>
+                <a href="https://music.youtube.com" target="_blank" class="w-full bg-white/10 hover:bg-white/20 p-2.5 rounded-xl flex items-center justify-between text-white font-medium transition">
+                  <span class="flex items-center gap-2"><i class="fa-brands fa-youtube text-red-500"></i> YouTube</span>
+                  <span class="text-[10px] bg-red-500/20 text-red-400 px-2 py-0.5 rounded font-bold">Watch</span>
+                </a>
+                <a href="https://music.apple.com" target="_blank" class="w-full bg-white/10 hover:bg-white/20 p-2.5 rounded-xl flex items-center justify-between text-white font-medium transition">
+                  <span class="flex items-center gap-2"><i class="fa-brands fa-apple text-pink-400"></i> Apple Music</span>
+                  <span class="text-[10px] bg-pink-500/20 text-pink-400 px-2 py-0.5 rounded font-bold">Stream</span>
+                </a>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-white/10 text-[9px] text-slate-500">
+                Powered by ASUPX Technologies
+              </div>
+            </div>
+
+            <!-- Slug Input -->
+            <div class="w-full mt-4">
+              <label class="block text-slate-400 text-xs mb-1">Custom Smart Link URL:</label>
+              <input type="text" id="smartlink-slug" readonly class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-mono text-amber-300 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- SPOTIFY EDITORIAL PITCH ASSISTANT -->
+          <div class="glass p-6 rounded-2xl space-y-4">
+            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+              <i class="fa-brands fa-spotify text-emerald-400"></i>
+              <span>Spotify for Artists Editorial Pitch Generator</span>
+            </h3>
+            <p class="text-xs text-slate-400">Craft high-converting playlist pitch letters for Spotify curation editors.</p>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">Target Mood / Vibe</label>
+                <input type="text" id="pitch-mood" value="Romantic, Nostalgic, Late Night Drive" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">Featured Instruments & Style</label>
+                <input type="text" id="pitch-instruments" value="Acoustic Guitar, Dholak, Synth Pad, Flute" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+
+              <button onclick="generateSpotifyEditorialPitch()" class="w-full bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold py-2.5 rounded-xl transition shadow">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Generate Pitch Letter
+              </button>
+
+              <div>
+                <label class="block text-slate-400 font-semibold mb-1">Generated Editorial Pitch (Ready to Copy)</label>
+                <textarea id="pitch-output-text" rows="8" class="w-full bg-slate-900 border border-white/10 rounded-xl p-3 text-xs text-slate-300 font-mono focus:outline-none focus:border-amber-400"></textarea>
+              </div>
+
+              <button onclick="copyToClipboard(document.getElementById('pitch-output-text')?.value, 'Editorial pitch copied!')" class="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold py-2 rounded-xl transition">
+                <i class="fa-regular fa-copy mr-1"></i> Copy Pitch to Clipboard
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 7. LABEL ADMIN PANEL TAB                                     -->
+      <!-- ============================================================ -->
+      <section id="tab-admin" class="tab-content space-y-6">
+        <div class="flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight">Label Executive Panel</h2>
+            <p class="text-sm text-slate-400">Exclusive administration suite for Sonu Kumar & Karan Kumar.</p>
+          </div>
+          <span class="text-xs bg-amber-500/10 text-amber-300 border border-amber-500/30 px-3 py-1.5 rounded-xl font-medium">
+            <i class="fa-solid fa-shield-halved mr-1"></i> Executive Level Access
+          </span>
+        </div>
+
+        <!-- ASUPX TECH SYNC CLUSTER HEALTH -->
+        <div class="glass p-6 rounded-2xl space-y-4 border border-amber-500/20">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-purple-600 flex items-center justify-center text-white text-xl shadow">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <div>
+                <h3 class="font-extrabold text-white text-base">ASUPX Distribution Gateway</h3>
+                <p class="text-xs text-slate-400">Cluster: <code class="text-amber-300">prod-ingest.asupx-distro.net</code> • DDEX ERN v4.3.2</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span id="asupx-latency-badge" class="font-mono text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full">
+                24ms (Operational)
+              </span>
+              <button id="ping-asupx-btn" onclick="pingASUPXCluster()" class="bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs px-3 py-1.5 rounded-xl transition">
+                <i class="fa-solid fa-satellite-dish mr-1"></i> Ping Ingest Cluster
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RELEASE APPROVAL QUEUE -->
+        <div class="glass p-6 rounded-2xl space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-bold text-lg text-white">Pending Release Submissions</h3>
+              <p class="text-xs text-slate-400">Submissions from affiliated artists awaiting executive sign-off before DDEX delivery.</p>
+            </div>
+          </div>
+
+          <div id="admin-queue-list" class="space-y-3">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- BULK ISRC / UPC GENERATOR TOOL -->
+        <div class="glass p-6 rounded-2xl space-y-4">
+          <h3 class="font-bold text-lg text-white">Bulk ISRC & UPC Identifier Generator</h3>
+          <p class="text-xs text-slate-400">Generate certified batches of international sound recording codes under Sahi Music Record namespace.</p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs text-slate-400">Batch Quantity:</span>
+            <select id="bulk-isrc-qty" class="bg-slate-900 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white">
+              <option value="5">5 Codes</option>
+              <option value="10">10 Codes</option>
+              <option value="25">25 Codes</option>
+            </select>
+            <button onclick="generateBulkISRCs()" class="bg-gradient-to-r from-amber-500 to-pink-600 text-white font-semibold text-xs px-4 py-2 rounded-xl transition shadow">
+              <i class="fa-solid fa-barcode mr-1"></i> Generate Batch
+            </button>
+          </div>
+
+          <div>
+            <textarea id="bulk-isrc-output" rows="4" readonly placeholder="Click 'Generate Batch' to allocate unique ISRCs..." class="w-full bg-slate-900 border border-white/10 rounded-xl p-3 text-xs font-mono text-amber-300 focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- LABEL MASTER SETTINGS -->
+        <div class="glass p-6 rounded-2xl space-y-4">
+          <h3 class="font-bold text-lg text-white">Label Master Settings</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Official Label Trademark Name</label>
+              <input type="text" value="Sahi Music Record" readonly class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Technology & Distribution Partner</label>
+              <input type="text" value="ASUPX Technologies" readonly class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2 text-amber-300 font-bold" />
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Default ℗ Phonographic Copyright</label>
+              <input type="text" value="℗ 2026 Sahi Music Record / ASUPX Technologies" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2 text-slate-300" />
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Executive Officers</label>
+              <input type="text" value="Sonu Kumar (Founder) & Karan Kumar (Co-Founder)" readonly class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2 text-slate-300" />
+            </div>
+          </div>
+          <div class="flex justify-end pt-2">
+            <button onclick="showToast('Label master settings saved successfully!')" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
+              Save Configuration
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  </div><!-- /#app-shell -->
+
+  <!-- BOTTOM FOOTER BRANDING (visible on landing page + dashboard) -->
+  <footer class="bg-[#090e1d] border-t border-indigo-500/25 px-4 py-6 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <img src="assets/sahi-music-record-logo.png" alt="Sahi Music Record Logo" class="w-8 h-8 rounded-lg ring-1 ring-indigo-500/40 object-cover" />
+        <div class="leading-tight">
+          <p class="font-extrabold text-white text-sm">SAHI MUSIC RECORD</p>
+          <p class="text-[10px] tracking-widest uppercase text-indigo-400 font-semibold">Global Music & AI Distribution</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-center items-center gap-3">
+        <span class="flex items-center gap-1.5"><i class="fa-solid fa-microchip text-indigo-400"></i> Official Technology & Distribution Partner: <strong class="text-amber-400">ASUPX Technologies</strong></span>
+      </div>
+      <div class="flex flex-wrap justify-center items-center gap-2">
+        <span>Founder: <strong class="text-white">Sonu Kumar</strong></span>
+        <span class="text-slate-600">|</span>
+        <span>Co-Founder: <strong class="text-white">Karan Kumar</strong></span>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto text-center mt-4 pt-3 border-t border-white/5 text-[10px] text-slate-500">
+      © 2026 Sahi Music Record • ISRC Prefix INSMR26 • Distributed to 150+ global DSPs in partnership with ASUPX Technologies
+    </div>
+  </footer>
+
+  <!-- ============================================================== -->
+  <!-- GLOBAL PERSISTENT AUDIO PLAYER                                  -->
+  <!-- ============================================================== -->
+  <div id="global-player" class="fixed bottom-0 left-0 right-0 z-50 glass border-t border-white/10 px-4 py-3 transform transition-transform duration-300 ease-in-out shadow-2xl">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      
+      <!-- Track Meta Left -->
+      <div class="flex items-center gap-3 w-full sm:w-1/4">
+        <div id="player-cover-art" class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-pink-600 flex items-center justify-center text-white shrink-0 shadow">
+          <i class="fa-solid fa-music"></i>
+        </div>
+        <div class="truncate">
+          <p id="player-track-title" class="font-bold text-white text-sm truncate">Tere Naal Ishqa</p>
+          <p id="player-track-artist" class="text-xs text-slate-400 truncate">Sonu Kumar ft. Neha Verma</p>
+        </div>
+      </div>
+
+      <!-- Controls & Progress Center -->
+      <div class="flex flex-col items-center gap-1.5 w-full sm:w-2/4">
+        <div class="flex items-center gap-4">
+          <button onclick="playPrevTrack()" class="text-slate-400 hover:text-white transition" title="Previous Track">
+            <i class="fa-solid fa-backward-step text-sm"></i>
+          </button>
+          
+          <button onclick="toggleGlobalPlay()" id="player-play-btn" class="w-10 h-10 rounded-full bg-gradient-to-r from-amber-500 to-pink-600 hover:opacity-90 text-white flex items-center justify-center shadow-lg transition active:scale-95" title="Play / Pause">
+            <i id="player-play-btn-icon" class="fa-solid fa-play ml-0.5"></i>
+          </button>
+
+          <button onclick="playNextTrack()" class="text-slate-400 hover:text-white transition" title="Next Track">
+            <i class="fa-solid fa-forward-step text-sm"></i>
+          </button>
+        </div>
+
+        <div class="w-full flex items-center gap-2 text-[11px] text-slate-400 font-mono">
+          <span id="player-current-time">0:00</span>
+          <input type="range" id="player-progress" value="0" min="0" max="100" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer" />
+          <span id="player-total-time">3:42</span>
+        </div>
+      </div>
+
+      <!-- Visualizer & Volume Right -->
+      <div class="hidden sm:flex items-center justify-end gap-3 w-1/4">
+        <!-- Live Audio Waveform Canvas -->
+        <canvas id="audio-visualizer" width="100" height="28" class="rounded bg-black/30"></canvas>
+
+        <div class="flex items-center gap-2 text-slate-400">
+          <i class="fa-solid fa-volume-high text-xs"></i>
+          <input type="range" id="player-volume" min="0" max="1" step="0.05" value="0.75" class="w-20 h-1.5 bg-slate-800 rounded cursor-pointer" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODALS                                                          -->
+  <!-- ============================================================== -->
+
+  <!-- AUTH MODAL (Artist Login / Register Free / Forgot Password with OTP) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+    <div class="glass rounded-3xl p-6 sm:p-8 max-w-md w-full border border-indigo-500/20 shadow-2xl relative">
+      <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition" title="Close">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <img src="assets/sahi-music-record-logo.png" alt="Sahi Music Record Logo" class="w-14 h-14 mx-auto rounded-2xl ring-1 ring-indigo-500/40 object-cover" />
+        <h3 id="auth-title" class="text-xl font-extrabold text-white mt-3">Artist Login</h3>
+        <p id="auth-subtitle" class="text-xs text-slate-400 mt-1">Welcome back to Sahi Music Record</p>
+      </div>
+
+      <!-- VIEW 1: ARTIST LOGIN -->
+      <form id="auth-login-view" onsubmit="doLogin(event)" class="auth-view space-y-4">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1 text-xs">Email</label>
+          <input id="login-email" type="email" required placeholder="artist@example.com" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none transition" />
+        </div>
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1 text-xs">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none transition" />
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-3 rounded-xl shadow-lg shadow-indigo-600/30 transition active:scale-95">
+          <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Login to Dashboard
+        </button>
+        <div class="flex justify-between items-center text-[11px] pt-1">
+          <button type="button" onclick="switchAuthView('forgot')" class="text-indigo-400 hover:text-indigo-300 hover:underline font-semibold">Forgot Password?</button>
+          <button type="button" onclick="switchAuthView('register')" class="text-slate-400 hover:text-white font-semibold">New artist? <span class="text-indigo-400">Register Free</span></button>
+        </div>
+      </form>
+
+      <!-- VIEW 2: REGISTER FREE -->
+      <form id="auth-register-view" onsubmit="doRegister(event)" class="auth-view hidden space-y-4">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1 text-xs">Artist / Label Name</label>
+          <input id="register-name" type="text" required minlength="2" placeholder="e.g. Sonu Kumar" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none transition" />
+        </div>
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1 text-xs">Email</label>
+          <input id="register-email" type="email" required placeholder="artist@example.com" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none transition" />
+        </div>
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1 text-xs">Password <span class="text-slate-500 font-normal">(min. 6 characters)</span></label>
+          <input id="register-password" type="password" required minlength="6" placeholder="••••••••" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none transition" />
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-3 rounded-xl shadow-lg shadow-indigo-600/30 transition active:scale-95">
+          <i class="fa-solid fa-user-plus mr-1.5"></i> Create Free Artist Account
+        </button>
+        <p class="text-center text-[11px] pt-1">
+          <button type="button" onclick="switchAuthView('login')" class="text-slate-400 hover:text-white font-semibold">Already registered? <span class="text-indigo-400">Artist Login</span></button>
+        </p>
+      </form>
+
+      <!-- VIEW 3: FORGOT PASSWORD (OTP FLOW) -->
+      <div id="auth-forgot-view" class="auth-view hidden space-y-4">
+        <!-- Step 1: request OTP -->
+        <form id="forgot-step-1" onsubmit="sendOTP(event)" class="space-y-4">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1 text-xs">Registered Email</label>
+            <input id="forgot-email" type="email" required placeholder="artist@example.com" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none transition" />
+          </div>
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-3 rounded-xl shadow-lg shadow-indigo-600/30 transition active:scale-95">
+            <i class="fa-solid fa-paper-plane mr-1.5"></i> Send OTP
+          </button>
+        </form>
+
+        <!-- Step 2: verify OTP + set new password -->
+        <form id="forgot-step-2" onsubmit="verifyOTPAndReset(event)" class="hidden space-y-4">
+          <div class="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] px-3 py-2 rounded-xl">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>OTP sent to <strong id="forgot-sent-email" class="text-white"></strong>. For this demo, the code appears in the toast notification.</span>
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1 text-xs">6-Digit OTP</label>
+            <input id="forgot-otp" type="text" inputmode="numeric" maxlength="6" required placeholder="000000" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono tracking-widest text-center placeholder-slate-500 focus:border-indigo-500 focus:outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1 text-xs">New Password <span class="text-slate-500 font-normal">(min. 6 characters)</span></label>
+            <input id="forgot-new-password" type="password" required minlength="6" placeholder="••••••••" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none transition" />
+          </div>
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-3 rounded-xl shadow-lg shadow-indigo-600/30 transition active:scale-95">
+            <i class="fa-solid fa-shield-halved mr-1.5"></i> Verify OTP & Set New Password
+          </button>
+          <p class="text-center text-[11px]">
+            <button type="button" onclick="switchAuthView('login')" class="text-slate-400 hover:text-white font-semibold">Back to <span class="text-indigo-400">Artist Login</span></button>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRACK DETAILS & STORE LINKS MODAL -->
+  <div id="track-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+    <div id="track-modal-content" class="glass rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-white/10 shadow-2xl">
+      <!-- Dynamically filled -->
+    </div>
+  </div>
+
+  <!-- ISRC OWNERSHIP CERTIFICATE MODAL -->
+  <div id="cert-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+    <div id="cert-modal-content" class="max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <!-- Dynamically filled -->
+    </div>
+  </div>
+
+  <!-- PAYOUT WITHDRAWAL MODAL -->
+  <div id="payout-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+    <div class="glass rounded-3xl p-6 sm:p-8 max-w-md w-full border border-white/10 shadow-2xl relative">
+      <button onclick="closeModal('payout-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-2">
+          <i class="fa-solid fa-money-bill-transfer"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white">Withdraw Royalties</h3>
+        <p class="text-xs text-slate-400">Available Balance: <strong class="text-amber-400">₹84,520.00</strong></p>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Withdrawal Amount (₹) *</label>
+          <input type="number" id="payout-amount" value="50000" min="1000" max="84520" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-emerald-400 font-mono text-sm" />
+          <span class="text-[10px] text-slate-500">Minimum threshold: ₹1,000</span>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Payment Method *</label>
+          <select id="payout-method" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-emerald-400">
+            <option value="UPI">UPI (Google Pay / PhonePe / Paytm)</option>
+            <option value="IMPS / NEFT">Direct Bank Transfer (IMPS / NEFT)</option>
+            <option value="PayPal">PayPal (International USD Transfer)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">UPI ID or Bank Account Details *</label>
+          <input type="text" id="payout-account" value="sonu.kumar@okaxis" placeholder="e.g. sonukumar@upi or A/C + IFSC" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-emerald-400" />
+        </div>
+
+        <button onclick="submitPayoutRequest()" class="w-full bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold py-3 rounded-xl transition shadow hover:opacity-90 text-sm">
+          Confirm Instant Disbursement
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
