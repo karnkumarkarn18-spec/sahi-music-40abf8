@@ -2699,6 +2699,71 @@
   }, 400);
 })();
 </script>
+<!-- SAHI MUSIC RECORD: Old Dashboard Cards Manual Hand Scroll Only -->
+<style>
+  .smr-manual-scroll-row {
+    animation: none !important;
+    transform: none !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x mandatory !important;
+    display: flex !important;
+    gap: 14px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .smr-manual-scroll-row > * {
+    scroll-snap-align: start !important;
+    flex-shrink: 0 !important;
+  }
+</style>
+
+<script>
+(function() {
+  function makeDashboardCardsManualScroll() {
+    const heading = Array.from(document.querySelectorAll("h2, h3, div, p")).find(function(el) {
+      return el.children.length === 0 && el.textContent.trim().includes("Everything in your artist dashboard");
+    });
+
+    if (heading) {
+      const section = heading.closest("section") || heading.parentElement.parentElement;
+      if (section) {
+        section.querySelectorAll("div").forEach(function(box) {
+          const txt = box.textContent || "";
+          if (
+            txt.includes("Smart Links & Pre-save") &&
+            txt.includes("Music Distribution") &&
+            txt.includes("Content ID & Claims") &&
+            box.children.length >= 3
+          ) {
+            box.classList.add("smr-manual-scroll-row");
+            box.style.setProperty("animation", "none", "important");
+            box.style.setProperty("transform", "none", "important");
+            box.style.setProperty("overflow-x", "auto", "important");
+
+            const seen = new Set();
+            Array.from(box.children).forEach(function(card) {
+              const title = (card.querySelector("h3, h4, b, strong") || card).textContent.trim().slice(0, 25);
+              if (seen.has(title)) {
+                card.style.display = "none";
+              } else {
+                seen.add(title);
+              }
+            });
+          }
+        });
+      }
+    }
+  }
+
+  let tries = 0;
+  const iv = setInterval(function() {
+    makeDashboardCardsManualScroll();
+    tries++;
+    if (tries >= 25) clearInterval(iv);
+  }, 400);
+})();
+</script>
  
 </body>
 </html>
