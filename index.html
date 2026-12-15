@@ -1799,5 +1799,215 @@
    
   <!-- Application Logic -->
   <script src="app.js"></script>
+  <!-- SAHI MUSIC RECORD: 3D Platform Bar & Zero-Gap Layout Fix -->
+<style>
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  main, section, header, footer,
+  [class*="max-w-"], [class*="container"] {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  [class*="min-h-"] {
+    min-height: auto !important;
+  }
+
+  section {
+    padding: 10px 18px !important;
+    margin: 0 !important;
+  }
+
+  footer {
+    padding: 20px !important;
+    margin: 10px 0 0 0 !important;
+  }
+
+  body {
+    padding-bottom: 92px !important;
+  }
+
+  /* 3D Motion प्लेटफॉर्म लोगो बार */
+  .smr-3d-ribbon {
+    width: 100% !important;
+    overflow: hidden !important;
+    perspective: 1000px;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    border-top: 1px solid rgba(56, 189, 248, 0.35);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 10px 0 !important;
+    margin: 0 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    position: relative;
+    z-index: 30;
+  }
+
+  .smr-3d-marquee {
+    display: flex;
+    width: max-content;
+    gap: 16px;
+    transform-style: preserve-3d;
+    animation: smrSmoothMarquee 20s linear infinite;
+  }
+
+  .smr-3d-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 3px solid var(--c, #38bdf8);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+    transform: rotateX(12deg) rotateY(-6deg);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65), 0 0 12px var(--g, rgba(56, 189, 248, 0.3));
+  }
+
+  .smr-3d-logo-box {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .smr-3d-logo-box svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  @keyframes smrSmoothMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>
+
+<script>
+(function() {
+  const badgesHTML = `
+    <div class="smr-3d-badge" style="--c:#1DB954; --g:rgba(29,185,84,0.45);">
+      <div class="smr-3d-logo-box"><svg viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></div>
+      <span>Spotify</span>
+    </div>
+    <div class="smr-3d-badge" style="--c:#FA243C; --g:rgba(250,36,60,0.45);">
+      <div class="smr-3d-logo-box"><svg viewBox="0 0 24 24" fill="#FA243C"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm4.5 16.25a2.25 2.25 0 1 1-1.5-2.122V8.81l-6 1.5v7.44a2.25 2.25 0 1 1-1.5-2.122V7.5l9-2.25v11z"/></svg></div>
+      <span>Apple Music</span>
+    </div>
+    <div class="smr-3d-badge" style="--c:#2BC5B4; --g:rgba(43,197,180,0.45);">
+      <div class="smr-3d-logo-box"><svg viewBox="0 0 24 24" fill="#2BC5B4"><circle cx="12" cy="12" r="10"/><path fill="#0F172A" d="M9.5 8v8l7-4z"/></svg></div>
+      <span>JioSaavn</span>
+    </div>
+    <div class="smr-3d-badge" style="--c:#FF0000; --g:rgba(255,0,0,0.45);">
+      <div class="smr-3d-logo-box"><svg viewBox="0 0 24 24" fill="#FF0000"><circle cx="12" cy="12" r="10"/><polygon fill="#FFFFFF" points="10,8 16,12 10,16"/></svg></div>
+      <span>YouTube Music</span>
+    </div>
+    <div class="smr-3d-badge" style="--c:#E1306C; --g:rgba(225,48,108,0.45);">
+      <div class="smr-3d-logo-box"><svg viewBox="0 0 24 24" fill="#E1306C"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4" fill="none" stroke="#FFF" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#FFF"/></svg></div>
+      <span>Instagram Reels</span>
+    </div>
+    <div class="smr-3d-badge" style="--c:#00A8E1; --g:rgba(0,168,225,0.45);">
+      <div class="smr-3d-logo-box"><svg viewBox="0 0 24 24" fill="#00A8E1"><circle cx="12" cy="12" r="10"/><path fill="#FFF" d="M7 14c3 2 7 2 10 0l-1 1.5c-2.5 1.5-5.5 1.5-8 0L7 14z"/></svg></div>
+      <span>Amazon Music</span>
+    </div>
+    <div class="smr-3d-badge" style="--c:#ED1C24; --g:rgba(237,28,36,0.45);">
+      <div class="smr-3d-logo-box"><svg viewBox="0 0 24 24" fill="#ED1C24"><circle cx="12" cy="12" r="10"/><path fill="#FFF" d="M7 9l2.5 6L12 10.5 14.5 15 17 9h-1.8l-1.2 3.5L12 8.5l-2 4L8.8 9H7z"/></svg></div>
+      <span>Wynk Music</span>
+    </div>
+    <div class="smr-3d-badge" style="--c:#E72C30; --g:rgba(231,44,48,0.45);">
+      <div class="smr-3d-logo-box"><svg viewBox="0 0 24 24" fill="#E72C30"><circle cx="12" cy="12" r="10"/><text x="12" y="16" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">G</text></svg></div>
+      <span>Gaana</span>
+    </div>
+    <div class="smr-3d-badge" style="--c:#1877F2; --g:rgba(24,119,242,0.45);">
+      <div class="smr-3d-logo-box"><svg viewBox="0 0 24 24" fill="#1877F2"><circle cx="12" cy="12" r="10"/><path fill="#FFF" d="M13.5 19v-6h2l.3-2.3h-2.3V9.2c0-.7.2-1.1 1.2-1.1h1.2V6c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.7H9v2.3h2.1v6h2.4z"/></svg></div>
+      <span>Facebook Audio</span>
+    </div>
+  `;
+
+  function applyLayout() {
+    const smartCard = Array.from(document.querySelectorAll("div, section")).find(el =>
+      el.textContent && el.textContent.includes("Smart Links & Editorial Pitch") && el.offsetHeight > 60 && el.offsetHeight < 250
+    );
+
+    const studioText = Array.from(document.querySelectorAll("*")).find(el =>
+      el.children.length === 0 && el.textContent.trim().includes("SAHI MUSIC RECORD - Artist Studio")
+    );
+
+    if (smartCard && studioText && !document.querySelector(".smr-3d-ribbon")) {
+      const topSection = smartCard.closest("section") || smartCard.parentElement.parentElement;
+      const studioBox = studioText.closest("div[style*='border'], div[class*='border'], div[class*='rounded']") || studioText.parentElement.parentElement;
+
+      if (topSection && studioBox) {
+        topSection.style.setProperty("padding-bottom", "8px", "important");
+        topSection.style.setProperty("margin-bottom", "0px", "important");
+
+        const ribbon = document.createElement("div");
+        ribbon.className = "smr-3d-ribbon";
+        ribbon.innerHTML = `<div class="smr-3d-marquee">${badgesHTML}${badgesHTML}</div>`;
+
+        topSection.insertAdjacentElement("afterend", ribbon);
+
+        let parent = studioBox.parentElement;
+        while (parent && parent !== document.body) {
+          parent.style.setProperty("margin-top", "0px", "important");
+          parent.style.setProperty("padding-top", "0px", "important");
+          Array.from(parent.children).forEach(ch => {
+            if (!ch.contains(studioBox) && ch !== ribbon && ch.getBoundingClientRect().top < studioBox.getBoundingClientRect().top && ch.getBoundingClientRect().bottom > ribbon.getBoundingClientRect().bottom) {
+              ch.style.display = "none";
+            }
+          });
+          if (parent.parentElement === document.body) break;
+          parent = parent.parentElement;
+        }
+
+        studioBox.style.setProperty("margin-top", "6px", "important");
+        if (parent && parent.parentElement === document.body) {
+          ribbon.insertAdjacentElement("afterend", parent);
+        }
+      }
+    }
+
+    const footer = document.querySelector("footer");
+    let ctaSection = null;
+    document.querySelectorAll("section, div").forEach(el => {
+      const txt = el.textContent || "";
+      if (txt.includes("Ready to release your first song today?") && el.children.length <= 4 && el.offsetHeight < 400) {
+        ctaSection = el;
+      }
+    });
+
+    if (ctaSection) {
+      ctaSection.style.setProperty("margin-top", "14px", "important");
+      document.body.appendChild(ctaSection);
+    }
+    if (footer) {
+      document.body.appendChild(footer);
+    }
+  }
+
+  let tries = 0;
+  const timer = setInterval(function() {
+    applyLayout();
+    tries++;
+    if (tries >= 25) clearInterval(timer);
+  }, 350);
+})();
+</script>
+
 </body>
 </html>
