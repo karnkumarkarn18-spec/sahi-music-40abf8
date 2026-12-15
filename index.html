@@ -2572,6 +2572,133 @@
   }, 300);
 })();
 </script>
+<!-- SAHI MUSIC RECORD: Google-Friendly Interactive Stream & Rupiya Calculator + Clean Header -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sahi Music Record Royalty & Stream Calculator",
+  "applicationCategory": "MusicApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  }
+}
+</script>
+
+<script>
+(function() {
+  function setupGoogleStandardCalculator() {
+    // 1. सबसे ऊपर हेडर से अनचाही लाइन हटाना
+    document.querySelectorAll("p, span, div").forEach(function(el) {
+      if (
+        el.children.length === 0 &&
+        el.textContent &&
+        el.textContent.includes("Yes! Sahi Music Record Distribution supports AI-assisted tracks") &&
+        el.getBoundingClientRect().top < 150
+      ) {
+        el.style.display = "none";
+      }
+    });
+
+    // 2. Transparent Music Royalty Calculator को एक जगह Stream + एक जगह Rupiya (₹) में सेट करना
+    const calcHeading = Array.from(document.querySelectorAll("h2, h3, div")).find(function(el) {
+      return el.children.length === 0 && el.textContent.trim() === "Transparent Music Royalty Calculator";
+    });
+
+    if (calcHeading) {
+      const calcSection = calcHeading.closest("section") || calcHeading.parentElement.parentElement;
+      if (calcSection && !calcSection.getAttribute("data-smr-google-calc")) {
+        const slider = calcSection.querySelector("input[type='range']");
+        const monthlyEl = Array.from(calcSection.querySelectorAll("*")).find(function(el) {
+          return el.children.length === 0 && el.textContent.trim() === "Estimated Monthly Earnings";
+        });
+        const annualEl = Array.from(calcSection.querySelectorAll("*")).find(function(el) {
+          return el.children.length === 0 && el.textContent.trim() === "Estimated Annual Royalties";
+        });
+
+        if (slider && monthlyEl && annualEl) {
+          calcSection.setAttribute("data-smr-google-calc", "true");
+          const leftBox = monthlyEl.parentElement;
+          const rightBox = annualEl.parentElement;
+
+          // बायां बॉक्स: एक जगह पर Stream ऑप्शन (स्लाइडर + डायरेक्ट इनपुट के साथ)
+          leftBox.innerHTML =
+            '<label for="smr-direct-streams" style="display:block;font-size:12px;color:#94a3b8;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:8px;">1. Enter or Slide Streams</label>' +
+            '<input id="smr-direct-streams" type="number" min="1000" max="10000000" step="1000" value="250000" aria-label="Monthly Music Streams" style="width:100%;max-width:210px;background:rgba(15,23,42,0.95);border:1px solid #38bdf8;border-radius:10px;padding:8px 12px;color:#38bdf8;font-size:22px;font-weight:800;text-align:center;outline:none;" />' +
+            '<div style="font-size:12px;color:#cbd5e1;margin-top:8px;">Annual Streams: <b id="smr-annual-streams-txt" style="color:#ffffff;">30,00,000</b></div>';
+
+          // दायां बॉक्स: एक जगह पर Rupiya (₹) ऑप्शन (मासिक और सालाना दोनों)
+          rightBox.innerHTML =
+            '<div style="font-size:12px;color:#94a3b8;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:8px;">2. Estimated Rupiya (₹)</div>' +
+            '<div id="smr-monthly-rupiya-txt" style="font-size:28px;font-weight:800;color:#34d399;line-height:1.25;">₹45,000 <span style="font-size:13px;font-weight:600;color:#cbd5e1;">/ Month</span></div>' +
+            '<div style="font-size:12px;color:#cbd5e1;margin-top:8px;">Annual Rupiya: <b id="smr-annual-rupiya-txt" style="color:#34d399;">₹5,40,000</b></div>';
+
+          const directInput = leftBox.querySelector("#smr-direct-streams");
+          const annualStreamsTxt = leftBox.querySelector("#smr-annual-streams-txt");
+          const monthlyRupiyaTxt = rightBox.querySelector("#smr-monthly-rupiya-txt");
+          const annualRupiyaTxt = rightBox.querySelector("#smr-annual-rupiya-txt");
+
+          function updateBoth(rawVal) {
+            let streams = parseInt(rawVal, 10);
+            if (isNaN(streams) || streams < 0) streams = 0;
+
+            const annualStreams = streams * 12;
+            const monthlyInr = Math.round(streams * 0.18);
+            const annualInr = monthlyInr * 12;
+
+            annualStreamsTxt.textContent = annualStreams.toLocaleString("en-IN");
+            monthlyRupiyaTxt.innerHTML = '₹' + monthlyInr.toLocaleString("en-IN") + ' <span style="font-size:13px;font-weight:600;color:#cbd5e1;">/ Month</span>';
+            annualRupiyaTxt.textContent = '₹' + annualInr.toLocaleString("en-IN");
+          }
+
+          slider.addEventListener("input", function() {
+            directInput.value = slider.value;
+            updateBoth(slider.value);
+          });
+
+          directInput.addEventListener("input", function() {
+            const v = parseInt(directInput.value, 10) || 0;
+            if (v <= parseInt(slider.max || "1000000", 10)) {
+              slider.value = v;
+            }
+            updateBoth(v);
+          });
+
+          updateBoth(slider.value || 250000);
+        }
+      }
+    }
+
+    // 3. FAQ में AI-generated music नियम अपडेट करना
+    const faqSection = Array.from(document.querySelectorAll("section, div")).find(function(el) {
+      return el.textContent && el.textContent.includes("Frequently Asked Questions") && el.offsetHeight > 150 && el.offsetHeight < 900;
+    });
+
+    if (faqSection) {
+      const aiFaqItem = Array.from(faqSection.querySelectorAll("details, div")).find(function(el) {
+        return el.textContent && el.textContent.includes("Can I distribute AI-generated music (from Suno, Udio, etc.)?") && el.offsetHeight < 250;
+      });
+      if (aiFaqItem && !aiFaqItem.getAttribute("data-faq-fixed")) {
+        aiFaqItem.setAttribute("data-faq-fixed", "true");
+        const ans = aiFaqItem.querySelector("p, div:last-child");
+        if (ans && !ans.textContent.includes("Can I distribute")) {
+          ans.textContent = "Yes! Sahi Music Record Distribution supports AI-assisted tracks that strictly comply with YouTube Music and TIDAL rules. Human creativity (original human-written lyrics, real vocals, or human mixing/production) is mandatory for every AI song to ensure 100% approval and monetization without copyright strikes.";
+        }
+      }
+    }
+  }
+
+  let tries = 0;
+  const iv = setInterval(function() {
+    setupGoogleStandardCalculator();
+    tries++;
+    if (tries >= 25) clearInterval(iv);
+  }, 400);
+})();
+</script>
  
 </body>
 </html>
