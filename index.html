@@ -2548,6 +2548,30 @@
   }, 400);
 })();
 </script>
+<!-- SAHI MUSIC RECORD: Clean Top Header Bar Text Fix -->
+<script>
+(function() {
+  function cleanTopHeaderBar() {
+    document.querySelectorAll("p, span, div").forEach(function(el) {
+      if (
+        el.children.length === 0 &&
+        el.textContent &&
+        el.textContent.includes("Yes! Sahi Music Record Distribution supports AI-assisted tracks") &&
+        el.getBoundingClientRect().top < 150
+      ) {
+        el.style.display = "none";
+      }
+    });
+  }
+
+  let c = 0;
+  const t = setInterval(function() {
+    cleanTopHeaderBar();
+    c++;
+    if (c >= 20) clearInterval(t);
+  }, 300);
+})();
+</script>
  
 </body>
 </html>
