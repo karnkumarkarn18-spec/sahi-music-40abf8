@@ -2391,6 +2391,163 @@
   }, 400);
 })();
 </script>
-  
+ <!-- SAHI MUSIC RECORD: Unified Stream Hub Custom Tabs & Stream Stat Update -->
+<style>
+  .smr-platform-drawer {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 4px 0;
+    padding: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 10px;
+  }
+
+  .smr-platform-drawer.open {
+    display: flex;
+  }
+
+  .smr-plat-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .smr-plat-chip.active {
+    background: #06b6d4;
+    color: #070b14;
+    border-color: #06b6d4;
+  }
+</style>
+
+<script>
+(function() {
+  const storeRates = {
+    "All Stores": 0.18,
+    "Spotify Music": 0.22,
+    "Apple Music": 0.28,
+    "YouTube": 0.15,
+    "Instagram": 0.12,
+    "Snapchat": 0.11,
+    "TIDAL": 0.32
+  };
+
+  function customizeStreamHubCard() {
+    const hub = document.querySelector(".smr-ai-stream-hub");
+    if (!hub || hub.getAttribute("data-hub-v3")) return;
+
+    const cards = hub.querySelectorAll(".smr-hub-card");
+    const estimatorCard = cards[1];
+    if (!estimatorCard) return;
+
+    hub.setAttribute("data-hub-v3", "true");
+
+    let activeStore = "All Stores";
+    let currentStreams = 220000;
+
+    estimatorCard.innerHTML =
+      '<span class="smr-rule-badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border-color:rgba(56,189,248,0.35);">UNIFIED STREAM HUB</span>' +
+      '<h3 style="margin:0 0 6px 0;font-size:17px;font-weight:800;color:#fff;">All-in-One Live Stream &amp; Royalty Estimator</h3>' +
+      '<div class="smr-stream-tabs">' +
+      '<button type="button" class="smr-tab-btn active" id="smr-btn-all">All Stores ▾</button>' +
+      '<button type="button" class="smr-tab-btn" id="smr-btn-platforms">Platforms ▾</button>' +
+      '</div>' +
+      '<div class="smr-platform-drawer" id="smr-plat-drawer">' +
+      '<button type="button" class="smr-plat-chip active" data-store="All Stores">All Stores</button>' +
+      '<button type="button" class="smr-plat-chip" data-store="Spotify Music">Spotify Music</button>' +
+      '<button type="button" class="smr-plat-chip" data-store="Apple Music">Apple Music</button>' +
+      '<button type="button" class="smr-plat-chip" data-store="YouTube">YouTube</button>' +
+      '<button type="button" class="smr-plat-chip" data-store="Instagram">Instagram</button>' +
+      '<button type="button" class="smr-plat-chip" data-store="Snapchat">Snapchat</button>' +
+      '<button type="button" class="smr-plat-chip" data-store="TIDAL">TIDAL</button>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1;margin:8px 0 6px 0;">' +
+      '<span>Monthly Streams (<span id="smr-active-store-name" style="color:#38bdf8;">All Stores</span>):</span>' +
+      '<b id="smr-hub-lbl-v3" style="color:#38bdf8;">2,20,000 Streams</b>' +
+      '</div>' +
+      '<input id="smr-hub-range-v3" type="range" min="10000" max="1000000" step="10000" value="220000" style="width:100%;accent-color:#38bdf8;cursor:pointer;">' +
+      '<div class="smr-stream-stats-box">' +
+      '<div class="smr-stat-mini"><b id="smr-hub-inr-v3">₹39,600</b><span>INR Payout</span></div>' +
+      '<div class="smr-stat-mini"><b id="smr-hub-usd-v3">$474</b><span>USD Payout</span></div>' +
+      '<div class="smr-stat-mini"><b id="smr-hub-streams-stat">2.20L</b><span>Live Streams</span></div>' +
+      '</div>';
+
+    const btnAll = estimatorCard.querySelector("#smr-btn-all");
+    const btnPlat = estimatorCard.querySelector("#smr-btn-platforms");
+    const drawer = estimatorCard.querySelector("#smr-plat-drawer");
+    const rangeInput = estimatorCard.querySelector("#smr-hub-range-v3");
+
+    function updateNumbers() {
+      const rate = storeRates[activeStore] || 0.18;
+      const inr = Math.round(currentStreams * rate);
+      const usd = Math.round(inr / 83.5);
+      const shortStreams = currentStreams >= 100000
+        ? (currentStreams / 100000).toFixed(2) + "L"
+        : Math.round(currentStreams / 1000) + "K";
+
+      estimatorCard.querySelector("#smr-active-store-name").textContent = activeStore;
+      estimatorCard.querySelector("#smr-hub-lbl-v3").textContent = currentStreams.toLocaleString("en-IN") + " Streams";
+      estimatorCard.querySelector("#smr-hub-inr-v3").textContent = "₹" + inr.toLocaleString("en-IN");
+      estimatorCard.querySelector("#smr-hub-usd-v3").textContent = "$" + usd.toLocaleString("en-US");
+      estimatorCard.querySelector("#smr-hub-streams-stat").textContent = shortStreams;
+    }
+
+    btnAll.addEventListener("click", function() {
+      btnAll.classList.add("active");
+      btnPlat.classList.remove("active");
+      drawer.classList.toggle("open");
+      activeStore = "All Stores";
+      estimatorCard.querySelectorAll(".smr-plat-chip").forEach(function(c) {
+        c.classList.toggle("active", c.getAttribute("data-store") === "All Stores");
+      });
+      updateNumbers();
+    });
+
+    btnPlat.addEventListener("click", function() {
+      btnPlat.classList.add("active");
+      btnAll.classList.remove("active");
+      drawer.classList.add("open");
+    });
+
+    estimatorCard.querySelectorAll(".smr-plat-chip").forEach(function(chip) {
+      chip.addEventListener("click", function() {
+        estimatorCard.querySelectorAll(".smr-plat-chip").forEach(function(c) { c.classList.remove("active"); });
+        this.classList.add("active");
+        activeStore = this.getAttribute("data-store");
+        if (activeStore === "All Stores") {
+          btnAll.classList.add("active");
+          btnPlat.classList.remove("active");
+        } else {
+          btnPlat.classList.add("active");
+          btnAll.classList.remove("active");
+        }
+        updateNumbers();
+      });
+    });
+
+    rangeInput.addEventListener("input", function() {
+      currentStreams = parseInt(this.value, 10);
+      updateNumbers();
+    });
+
+    updateNumbers();
+  }
+
+  let attempts = 0;
+  const checkIv = setInterval(function() {
+    customizeStreamHubCard();
+    attempts++;
+    if (attempts >= 25) clearInterval(checkIv);
+  }, 400);
+})();
+</script>
+ 
 </body>
 </html>
