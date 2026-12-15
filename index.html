@@ -2008,6 +2008,249 @@
   }, 350);
 })();
 </script>
+<!-- SAHI MUSIC RECORD: 3D Image & Page Scroll, AI Rule Flow & Stream Hub -->
+<style>
+  .smr-3d-scroll-item {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(15deg) translateY(32px) scale(0.95);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    transform-style: preserve-3d;
+  }
 
+  .smr-3d-scroll-item.smr-visible {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+  }
+
+  .smr-3d-img-card {
+    transform: perspective(900px) rotateX(6deg) rotateY(-4deg);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7), 0 0 16px rgba(56, 189, 248, 0.25);
+    border-radius: 14px;
+    transition: transform 0.35s ease;
+  }
+
+  .smr-3d-img-card:hover {
+    transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale(1.03);
+  }
+
+  .smr-ai-stream-hub {
+    width: 100%;
+    padding: 14px 18px;
+    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), rgba(11, 17, 30, 0.98) 65%);
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    box-sizing: border-box;
+  }
+
+  .smr-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
+
+  .smr-hub-card {
+    background: linear-gradient(145deg, #131c31, #0b1120);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 18px;
+    color: #f8fafc;
+    transform: perspective(900px) rotateX(4deg);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+  }
+
+  .smr-rule-badge {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .smr-flow-node {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-left: 4px solid #38bdf8;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+
+  .smr-flow-arrow {
+    text-align: center;
+    color: #38bdf8;
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1;
+    margin: 4px 0;
+  }
+
+  .smr-stream-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .smr-tab-btn {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .smr-tab-btn.active {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .smr-stream-stats-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .smr-stat-mini {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 10px;
+    padding: 10px 6px;
+  }
+
+  .smr-stat-mini b {
+    display: block;
+    font-size: 15px;
+    color: #38bdf8;
+  }
+
+  .smr-stat-mini span {
+    font-size: 11px;
+    color: #94a3b8;
+  }
+</style>
+
+<script>
+(function() {
+  function buildHubBox() {
+    const hub = document.createElement("div");
+    hub.className = "smr-ai-stream-hub";
+
+    const grid = document.createElement("div");
+    grid.className = "smr-hub-grid";
+
+    const card1 = document.createElement("div");
+    card1.className = "smr-hub-card";
+    card1.innerHTML =
+      '<span class="smr-rule-badge">AI MUSIC RULE FLOW • YOUTUBE &amp; TIDAL</span>' +
+      '<h3 style="margin:0 0 6px 0;font-size:17px;font-weight:800;color:#fff;">AI Song में मानव (Human) का होना ज़रूरी है</h3>' +
+      '<p style="margin:0 0 10px 0;font-size:13px;color:#94a3b8;line-height:1.45;">YouTube Music और TIDAL के नियमों के अनुसार सुरक्षित अप्रूवल और कमाई का Rule Flow:</p>' +
+      '<div class="smr-flow-node"><b>Step 1 — Human Creativity (मानव योगदान):</b> खुद के लिखे बोल (Lyrics), असली वोकल या खुद की म्यूजिक मिक्सिंग अनिवार्य है।</div>' +
+      '<div class="smr-flow-arrow">↓</div>' +
+      '<div class="smr-flow-node"><b>Step 2 — YouTube &amp; TIDAL Policy Check:</b> कमर्शियल राइट्स और Human Authorship सत्यापित होने पर कोई स्ट्राइक नहीं आती।</div>' +
+      '<div class="smr-flow-arrow">↓</div>' +
+      '<div class="smr-flow-node" style="border-left-color:#34d399;"><b>Step 3 — 100% Live &amp; Monetized:</b> सभी 150+ प्लेटफॉर्म्स पर सुरक्षित रिलीज़ और पूरी रॉयल्टी।</div>';
+
+    const card2 = document.createElement("div");
+    card2.className = "smr-hub-card";
+    card2.innerHTML =
+      '<span class="smr-rule-badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border-color:rgba(56,189,248,0.35);">UNIFIED STREAM HUB</span>' +
+      '<h3 style="margin:0 0 6px 0;font-size:17px;font-weight:800;color:#fff;">एक ही जगह पर Live Stream व कमाई देखें</h3>' +
+      '<div class="smr-stream-tabs">' +
+      '<button type="button" class="smr-tab-btn active" data-mode="all">All Stores</button>' +
+      '<button type="button" class="smr-tab-btn" data-mode="yt">YouTube Music</button>' +
+      '<button type="button" class="smr-tab-btn" data-mode="tidal">TIDAL &amp; Spotify</button>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1;margin-bottom:6px;">' +
+      '<span>Monthly Streams:</span><b id="smr-hub-lbl" style="color:#38bdf8;">1,00,000 Streams</b>' +
+      '</div>' +
+      '<input id="smr-hub-range" type="range" min="10000" max="1000000" step="10000" value="100000" style="width:100%;accent-color:#38bdf8;cursor:pointer;">' +
+      '<div class="smr-stream-stats-box">' +
+      '<div class="smr-stat-mini"><b id="smr-hub-inr">₹18,000</b><span>INR Payout</span></div>' +
+      '<div class="smr-stat-mini"><b id="smr-hub-usd">$216</b><span>USD Payout</span></div>' +
+      '<div class="smr-stat-mini"><b>100%</b><span>Royalty Share</span></div>' +
+      '</div>';
+
+    grid.appendChild(card1);
+    grid.appendChild(card2);
+    hub.appendChild(grid);
+
+    let mode = "all";
+    let val = 100000;
+
+    function recalc() {
+      const rate = mode === "tidal" ? 0.24 : (mode === "yt" ? 0.15 : 0.18);
+      const inr = Math.round(val * rate);
+      const usd = Math.round(inr / 83.5);
+      card2.querySelector("#smr-hub-lbl").textContent = val.toLocaleString("en-IN") + " Streams";
+      card2.querySelector("#smr-hub-inr").textContent = "₹" + inr.toLocaleString("en-IN");
+      card2.querySelector("#smr-hub-usd").textContent = "$" + usd.toLocaleString("en-US");
+    }
+
+    card2.querySelectorAll(".smr-tab-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        card2.querySelectorAll(".smr-tab-btn").forEach(function(b) { b.classList.remove("active"); });
+        this.classList.add("active");
+        mode = this.getAttribute("data-mode");
+        recalc();
+      });
+    });
+
+    card2.querySelector("#smr-hub-range").addEventListener("input", function() {
+      val = parseInt(this.value, 10);
+      recalc();
+    });
+
+    return hub;
+  }
+
+  function runAddOn() {
+    const ribbon = document.querySelector(".smr-3d-ribbon");
+    if (ribbon && !document.querySelector(".smr-ai-stream-hub")) {
+      const hub = buildHubBox();
+      ribbon.insertAdjacentElement("afterend", hub);
+    }
+
+    document.querySelectorAll("img").forEach(function(img) {
+      if (img.offsetWidth > 45 && !img.classList.contains("smr-3d-img-card")) {
+        img.classList.add("smr-3d-img-card");
+      }
+    });
+
+    document.querySelectorAll("section, footer, .smr-hub-card, img").forEach(function(el) {
+      if (!el.classList.contains("smr-3d-scroll-item") && el.offsetHeight > 40) {
+        el.classList.add("smr-3d-scroll-item");
+      }
+    });
+
+    const obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) e.target.classList.add("smr-visible");
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(".smr-3d-scroll-item").forEach(function(el) { obs.observe(el); });
+  }
+
+  let tries = 0;
+  const iv = setInterval(function() {
+    runAddOn();
+    tries++;
+    if (tries >= 20) clearInterval(iv);
+  }, 450);
+})();
+</script>
+  
 </body>
 </html>
